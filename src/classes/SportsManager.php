@@ -116,6 +116,23 @@ class SportsManager {
         return $stmt->execute();
     }
 
+    public function getImagesDuSport(int $idSport): array {
+        // Définition de la requête SQL pour récupérer les images d'un sport
+        $sql = "SELECT url, legende FROM image WHERE id_sport = :id_sport ORDER BY id_image";
+
+        // Préparation de la requête SQL
+        $stmt = $this->database->getPdo()->prepare($sql);
+
+        // Lien avec le paramètre
+        $stmt->bindValue(':id_sport', $idSport);
+
+        // Exécution de la requête SQL
+        $stmt->execute();
+
+        // Retourne un tableau de tableaux associatifs ['url' => ..., 'legende' => ...]
+        return $stmt->fetchAll();
+    }
+
     // Transforme un tableau associatif (une ligne de la base) en objet Sport
     private function creerSport(array $sportData): Sport {
         return new Sport(
