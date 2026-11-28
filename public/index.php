@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
 // Création des managers (les classes sont chargées par l'autoloader)
 $categoriesManager = new CategoriesManager();
@@ -9,12 +10,12 @@ $sportsManager = new SportsManager();
 $categories = $categoriesManager->getCategories();
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($language) ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sports niches</title>
+    <title><?= htmlspecialchars($t['accueil_titre']) ?></title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -25,14 +26,14 @@ $categories = $categoriesManager->getCategories();
     <section class="hero">
         <img src="img/course-de-lits-1.jpg" alt="Course de lits">
         <div class="hero-texte">
-            <h1>Sports niches</h1>
-            <p>Un site pour partir à la rencontre de sports méconnus, insolites et très niches, parce que le sport ne se limite pas au football et au basket !</p>
-            <a class="bouton" href="#categories">Découvrir</a>
+            <h1><?= htmlspecialchars($t['accueil_titre']) ?></h1>
+            <p><?= htmlspecialchars($t['accueil_intro']) ?></p>
+            <a class="bouton" href="#categories"><?= htmlspecialchars($t['accueil_bouton']) ?></a>
         </div>
     </section>
 
     <main class="contenu">
-        <h2 id="categories">Nos catégories</h2>
+        <h2 id="categories"><?= htmlspecialchars($t['accueil_categories']) ?></h2>
 
         <div class="grille-categories">
             <?php foreach ($categories as $categorie) { ?>
@@ -63,7 +64,7 @@ $categories = $categoriesManager->getCategories();
     <?php require __DIR__ . '/../src/partials/formulaire-inscription.php'; ?>
 
     <footer class="pied">
-        <p>Projet réalisé dans le cadre du cours ProgServ2 – HEIG-VD.</p>
+        <p><?= htmlspecialchars($t['pied']) ?></p>
     </footer>
 </body>
 
