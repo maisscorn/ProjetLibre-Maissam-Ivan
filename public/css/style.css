@@ -3,22 +3,50 @@
    Basée sur la maquette (livrables/maquette).
 
    Organisation du fichier :
-   1. Couleurs et réglages de base
-   2. Thèmes de page (clair, sombre, jaune)
-   3. Barre de navigation
-   4. Boutons
-   5. Page d'accueil (hero + catégories)
-   6. Page d'un sport
-   7. Formulaires (inscription / connexion)
-   8. Formulaire d'ajout de sport
-   9. Liste des favoris
-   10. Pied de page
-   11. Petits écrans (téléphone)
+   1. Polices
+   2. Couleurs et réglages de base
+   3. Thèmes de page (clair, sombre, jaune)
+   4. Barre de navigation (fixe)
+   5. Boutons
+   6. Page d'accueil : hero
+   7. Page d'accueil : cartes des catégories
+   8. Page d'un sport
+   9. Section / formulaire d'inscription
+   10. Formulaire d'ajout de sport
+   11. Liste des favoris
+   12. Pied de page
+   13. Petits écrans (téléphone)
    ========================================================= */
 
-/* ---------- 1. Couleurs et réglages de base ---------- */
+/* ---------- 1. Polices ----------
+   @font-face déclare une police à partir d'un fichier du site
+   (dossier public/fonts). On lui donne un nom, puis on l'utilise
+   avec font-family comme n'importe quelle police. */
 
-/* Les variables CSS permettent de définir une couleur une seule fois
+/* Alfa Slab One : pour les titres */
+@font-face {
+	font-family: "Alfa Slab One";
+	src: url("../fonts/AlfaSlabOne-Regular.ttf");
+	font-weight: 400;
+}
+
+/* Comfortaa : pour les textes (normal) */
+@font-face {
+	font-family: "Comfortaa";
+	src: url("../fonts/Comfortaa-Regular.ttf");
+	font-weight: 400;
+}
+
+/* Comfortaa : version grasse, pour les sous-titres et boutons */
+@font-face {
+	font-family: "Comfortaa";
+	src: url("../fonts/Comfortaa-Bold.ttf");
+	font-weight: 700;
+}
+
+/* ---------- 2. Couleurs et réglages de base ---------- */
+
+/* Les variables CSS permettent de définir une valeur une seule fois
    et de la réutiliser partout avec var(--nom). */
 :root {
 	--jaune: #fad02c; /* titres, boutons principaux */
@@ -30,6 +58,11 @@
 	--bleu: #38b6ff; /* bouton « Modifier » */
 	--rouge: #ff3131; /* bouton « Supprimer » */
 	--olive: #6a6047; /* zones de texte du formulaire admin */
+
+	--police-titre: "Alfa Slab One", Georgia, serif;
+	--police-texte: "Comfortaa", Arial, sans-serif;
+
+	--hauteur-nav: 60px; /* utilisée pour décaler le contenu sous la nav fixe */
 }
 
 /* box-sizing: border-box = le padding est compris dans la largeur,
@@ -38,10 +71,17 @@
 	box-sizing: border-box;
 }
 
+/* Défilement doux quand on clique sur un lien vers une ancre (#categories…) */
+html {
+	scroll-behavior: smooth;
+}
+
 body {
 	margin: 0;
-	font-family: "Helvetica Neue", Arial, sans-serif;
-	line-height: 1.5;
+	font-family: var(--police-texte);
+	line-height: 1.6;
+	/* La nav est fixe : sans ce padding, elle cacherait le haut de la page */
+	padding-top: var(--hauteur-nav);
 }
 
 /* Les images ne dépassent jamais de leur conteneur */
@@ -54,15 +94,16 @@ img {
 .contenu {
 	max-width: 1100px;
 	margin: 0 auto;
-	padding: 2rem;
+	padding: 3rem 2rem;
 }
 
-/* Titres : en majuscules et en jaune, comme sur la maquette */
+/* Titres principaux : police Alfa Slab One, en jaune */
 h1,
 h2 {
+	font-family: var(--police-titre);
+	font-weight: 400;
 	color: var(--jaune);
 	text-transform: uppercase;
-	font-weight: 400;
 	line-height: 1.1;
 }
 
@@ -73,18 +114,23 @@ h1 {
 
 h2 {
 	font-size: 2.5rem;
-	margin: 2rem 0 1rem;
+	margin: 0 0 1.5rem;
 }
 
+/* Sous-titres : Comfortaa en gras */
 h3 {
-	color: var(--jaune);
-	text-transform: uppercase;
-	font-size: 0.9rem;
-	font-weight: 600;
-	margin: 1rem 0 0.5rem;
+	font-family: var(--police-texte);
+	font-weight: 700;
+	font-size: 1.1rem;
+	margin: 0 0 0.5rem;
 }
 
-/* ---------- 2. Thèmes de page ----------
+/* Quand on arrive sur une ancre (#inscription), on laisse la place de la nav */
+[id] {
+	scroll-margin-top: var(--hauteur-nav);
+}
+
+/* ---------- 3. Thèmes de page ----------
    On met une classe sur <body> pour choisir le thème :
    <body class="theme-clair">  → accueil (fond blanc)
    <body class="theme-sombre"> → page sport, ajout admin (fond bleu nuit)
@@ -108,68 +154,95 @@ h3 {
 /* Sur fond jaune, des titres jaunes seraient invisibles :
    on les passe en bleu nuit. */
 .theme-jaune h1,
-.theme-jaune h2,
-.theme-jaune h3 {
+.theme-jaune h2 {
 	color: var(--bleu-nuit);
 }
 
-/* ---------- 3. Barre de navigation ---------- */
+/* ---------- 4. Barre de navigation (fixe) ----------
+   position: fixed = la nav reste collée en haut de la fenêtre,
+   même quand on fait défiler la page. */
 
 .nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--hauteur-nav);
+	z-index: 100; /* passe au-dessus de tout le reste */
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 2rem;
 	background-color: var(--jaune-clair);
-	padding: 1rem 2rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* petite ombre sous la nav */
 }
 
-/* Sur les pages sombres et jaunes, la nav n'a pas de fond propre */
-.theme-sombre .nav,
+/* Sur les autres thèmes, la nav prend la couleur de la page
+   (elle doit avoir un fond, sinon le contenu se verrait à travers) */
+.theme-sombre .nav {
+	background-color: var(--bleu-nuit);
+}
+
 .theme-jaune .nav {
-	background-color: transparent;
+	background-color: var(--jaune);
 }
 
-/* flex = les liens sont alignés sur une ligne,
-   justify-content: flex-end = poussés à droite */
+/* Nom du site à gauche de la nav */
+.nav-logo {
+	font-family: var(--police-titre);
+	font-size: 1.2rem;
+	color: var(--bleu-nuit);
+	text-decoration: none;
+}
+
+.theme-sombre .nav-logo {
+	color: var(--jaune);
+}
+
+/* flex = les liens sont alignés sur une ligne */
 .nav ul {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: flex;
-	justify-content: flex-end;
-	flex-wrap: wrap;
-	gap: 2.5rem;
+	gap: 2rem;
 }
 
-.nav a {
+.nav ul a {
 	color: var(--bleu-nuit);
 	text-decoration: none;
+	font-weight: 700;
 	font-size: 0.9rem;
 }
 
-.theme-sombre .nav a {
+.theme-sombre .nav ul a {
 	color: var(--blanc);
 }
 
-.nav a:hover {
+.nav ul a:hover {
 	text-decoration: underline;
 }
 
-/* ---------- 4. Boutons ---------- */
+/* ---------- 5. Boutons ---------- */
 
 /* Bouton jaune arrondi (« Découvrir », « S'inscrire », liens vers d'autres sports) */
 .bouton {
 	display: inline-block;
 	background-color: var(--jaune);
 	color: var(--bleu-nuit);
+	font-family: var(--police-texte);
+	font-weight: 700;
+	font-size: 0.95rem;
 	text-decoration: none;
-	text-transform: uppercase;
-	font-size: 0.9rem;
-	padding: 0.7rem 2.5rem;
+	padding: 0.8rem 2.5rem;
 	border: none;
 	border-radius: 999px; /* très grand rayon = forme de pilule */
 	cursor: pointer;
+	transition: transform 0.2s; /* rend l'effet de survol progressif */
 }
 
 .bouton:hover {
-	opacity: 0.85;
+	transform: scale(1.05); /* le bouton grossit légèrement */
 }
 
 /* Variantes de couleur pour le formulaire d'ajout de sport */
@@ -185,14 +258,17 @@ h3 {
 	background-color: var(--rouge);
 }
 
-/* ---------- 5. Page d'accueil ---------- */
-
-/* Hero = le grand bloc du haut : image à gauche, texte à droite.
+/* ---------- 6. Page d'accueil : hero ----------
+   Hero = le grand bloc du haut : image à gauche, texte à droite.
    grid-template-columns: 1fr 1fr = deux colonnes de même largeur. */
+
 .hero {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	align-items: center;
+	/* Le hero prend 85% de la hauteur de l'écran, sans dépasser 650px */
+	height: 85vh;
+	max-height: 650px;
 }
 
 .hero img {
@@ -202,7 +278,7 @@ h3 {
 }
 
 .hero-texte {
-	padding: 2rem 3rem;
+	padding: 2rem 4rem;
 }
 
 .hero-texte h1 {
@@ -210,38 +286,104 @@ h3 {
 }
 
 .hero-texte p {
+	font-size: 1.1rem;
 	margin-bottom: 2.5rem;
 }
 
-/* Grille des catégories : 3 cartes par ligne */
+/* ---------- 7. Page d'accueil : cartes des catégories ---------- */
+
+/* Grille : 3 cartes par ligne */
 .grille-categories {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 2rem;
 }
 
-/* Image de chaque carte : même hauteur pour toutes */
-.carte-categorie img {
+/* Une carte = un bloc blanc arrondi avec une ombre */
+.carte-categorie {
+	background-color: var(--blanc);
+	border-radius: 16px;
+	overflow: hidden; /* l'image suit les coins arrondis */
+	box-shadow: 0 4px 14px rgba(51, 54, 82, 0.15);
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+
+/* Au survol, la carte se soulève : ça donne envie de cliquer */
+.carte-categorie:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 12px 24px rgba(51, 54, 82, 0.25);
+}
+
+/* Zone image : le titre de la catégorie est posé par-dessus */
+.carte-image {
+	position: relative; /* sert de repère au titre en position absolute */
+	height: 200px;
+	overflow: hidden;
+}
+
+.carte-image img {
 	width: 100%;
-	height: 190px;
+	height: 100%;
 	object-fit: cover;
+	transition: transform 0.4s;
 }
 
-.carte-categorie p {
+/* Zoom de l'image au survol de la carte */
+.carte-categorie:hover .carte-image img {
+	transform: scale(1.08);
+}
+
+/* Titre en bas de l'image, sur un dégradé sombre pour rester lisible */
+.carte-image h3 {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	margin: 0;
+	padding: 2rem 1rem 0.8rem;
+	color: var(--jaune);
+	background: linear-gradient(transparent, rgba(51, 54, 82, 0.95) 60%);
+}
+
+/* Texte de la carte */
+.carte-corps {
+	padding: 1rem 1.2rem 1.5rem;
+}
+
+.carte-corps p {
 	font-size: 0.9rem;
+	margin: 0 0 1rem;
 }
 
-/* Liste des sports d'une catégorie */
-.carte-categorie ul {
-	font-size: 0.85rem;
-	padding-left: 1.2rem;
+/* Liste des sports en « pastilles » cliquables */
+.liste-pastilles {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap; /* passe à la ligne s'il n'y a plus de place */
+	gap: 0.5rem;
 }
 
-.carte-categorie a {
-	color: inherit; /* même couleur que le texte autour */
+.liste-pastilles a {
+	display: inline-block;
+	padding: 0.3rem 0.8rem;
+	border-radius: 999px;
+	background-color: var(--jaune-clair);
+	color: var(--bleu-nuit);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color 0.2s;
 }
 
-/* ---------- 6. Page d'un sport ---------- */
+.liste-pastilles a:hover {
+	background-color: var(--jaune);
+}
+
+/* ---------- 8. Page d'un sport ---------- */
 
 /* Haut de page : texte à gauche, grande image à droite */
 .sport-entete {
@@ -256,25 +398,26 @@ h3 {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	border-radius: 16px;
 }
 
 /* Phrase d'accroche en italique sous le titre */
 .accroche {
 	font-style: italic;
-	font-size: 0.9rem;
 }
 
 /* Infos (origine, joueurs…) : liste sans puces, décalée à droite */
 .infos-sport {
 	list-style: none;
-	padding-left: 3rem;
+	padding-left: 2rem;
 	font-size: 0.9rem;
 }
 
 /* Les titres de la page sport sont plus petits que sur l'accueil */
 .page-sport h2 {
 	font-size: 1.6rem;
-	margin-top: 1.5rem;
+	margin-top: 2rem;
+	margin-bottom: 0.8rem;
 }
 
 .page-sport li {
@@ -296,33 +439,40 @@ h3 {
 	gap: 1rem;
 }
 
-.meme-categorie .bouton {
-	text-transform: none;
+/* ---------- 9. Section / formulaire d'inscription ---------- */
+
+/* La section a un fond bleu nuit, même sur la page d'accueil claire */
+.section-inscription {
+	background-color: var(--bleu-nuit);
+	color: var(--blanc);
 }
 
-/* ---------- 7. Formulaires (inscription / connexion) ---------- */
-
-/* Section inscription : texte à gauche, formulaire blanc à droite */
-.section-inscription {
+/* Contenu : texte à gauche, formulaire à droite */
+.inscription-grille {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 2rem;
+	gap: 3rem;
 	align-items: start;
 }
 
-/* Le formulaire est une carte blanche avec un cadre */
+.inscription-grille ul {
+	padding-left: 1.2rem;
+}
+
+/* Le formulaire est une carte blanche avec un double cadre */
 .formulaire {
 	background-color: var(--blanc);
 	color: var(--bleu-nuit);
 	padding: 1.5rem;
+	border-radius: 8px;
 	outline: 1px solid var(--blanc);
-	outline-offset: 6px; /* le double cadre de la maquette */
+	outline-offset: 6px;
 }
 
 .formulaire label {
 	display: block;
-	font-size: 0.8rem;
-	font-weight: bold;
+	font-size: 0.85rem;
+	font-weight: 700;
 	margin: 1rem 0 0.3rem;
 }
 
@@ -330,32 +480,34 @@ h3 {
 .formulaire input,
 .formulaire select {
 	width: 100%;
-	padding: 0.5rem;
+	padding: 0.6rem;
 	border: 1px solid var(--gris-clair);
 	border-radius: 6px;
+	font-family: var(--police-texte);
 	font-size: 0.9rem;
 }
 
-/* Choix d'une catégorie : boutons radio dans des cases grises */
-.choix-categorie label {
-	font-weight: normal;
-	background-color: var(--gris-clair);
-	padding: 0.6rem;
-	border-radius: 4px;
-	margin: 0.4rem 0;
-	cursor: pointer;
-}
-
-.choix-categorie input {
-	width: auto; /* un bouton radio ne doit pas faire toute la largeur */
-	margin-right: 0.5rem;
+/* Champ actif : bordure jaune pour savoir où on écrit */
+.formulaire input:focus {
+	outline: 2px solid var(--jaune);
+	border-color: var(--jaune);
 }
 
 .formulaire .bouton {
 	width: 100%;
 	margin-top: 1.5rem;
-	text-transform: none;
-	font-weight: bold;
+}
+
+/* Petit texte sous le bouton (« Déjà inscrit·e ? ») */
+.formulaire-note {
+	text-align: center;
+	font-size: 0.8rem;
+	margin: 1rem 0 0;
+}
+
+.formulaire-note a {
+	color: var(--bleu-nuit);
+	font-weight: 700;
 }
 
 /* Messages d'erreur ou de succès */
@@ -369,7 +521,7 @@ h3 {
 	font-size: 0.8rem;
 }
 
-/* ---------- 8. Formulaire d'ajout de sport ---------- */
+/* ---------- 10. Formulaire d'ajout de sport ---------- */
 
 /* Les champs ont un fond jaune clair sur la page jaune (utilisateur)… */
 .form-sport input,
@@ -378,9 +530,10 @@ h3 {
 	width: 100%;
 	padding: 0.5rem;
 	border: none;
+	border-radius: 6px;
 	background-color: var(--jaune-clair);
 	color: var(--bleu-nuit);
-	font-family: inherit;
+	font-family: var(--police-texte);
 	font-size: 0.9rem;
 }
 
@@ -394,8 +547,8 @@ h3 {
 
 .form-sport label {
 	display: block;
+	font-weight: 700;
 	text-transform: uppercase;
-	font-size: 1.1rem;
 	margin: 1.5rem 0 0.3rem;
 }
 
@@ -406,6 +559,7 @@ h3 {
 
 /* Le champ « titre » (nom du sport) est écrit en grand */
 .form-sport .champ-titre {
+	font-family: var(--police-titre);
 	font-size: 2rem;
 }
 
@@ -421,10 +575,9 @@ h3 {
 .actions-formulaire .bouton {
 	min-width: 200px;
 	padding: 1rem 2rem;
-	text-transform: none;
 }
 
-/* ---------- 9. Liste des favoris ---------- */
+/* ---------- 11. Liste des favoris ---------- */
 
 .favoris {
 	display: grid;
@@ -439,15 +592,11 @@ h3 {
 	font-size: 0.9rem;
 }
 
-.liste-favoris ul {
-	margin-top: 0.2rem;
-}
-
 .liste-favoris a {
 	color: var(--bleu-nuit);
 }
 
-/* ---------- 10. Pied de page ---------- */
+/* ---------- 12. Pied de page ---------- */
 
 .pied {
 	background-color: var(--bleu-nuit);
@@ -455,9 +604,10 @@ h3 {
 	text-align: center;
 	padding: 1.5rem;
 	font-size: 0.8rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* ---------- 11. Petits écrans ----------
+/* ---------- 13. Petits écrans ----------
    En dessous de 768px de large, toutes les grilles passent
    sur une seule colonne pour rester lisibles sur téléphone. */
 @media (max-width: 768px) {
@@ -465,17 +615,56 @@ h3 {
 	.grille-categories,
 	.sport-entete,
 	.sport-bas,
-	.section-inscription,
+	.inscription-grille,
 	.favoris {
 		grid-template-columns: 1fr;
+	}
+
+	/* Sur téléphone, l'image et le texte sont l'un sous l'autre */
+	.hero {
+		height: auto;
+		max-height: none;
+	}
+
+	.hero img {
+		height: 250px;
+	}
+
+	.hero-texte {
+		padding: 2rem;
 	}
 
 	.hero-texte h1 {
 		font-size: 3rem;
 	}
 
-	.nav ul {
+	/* Le nom du site est caché pour laisser la place aux liens */
+	.nav-logo {
+		display: none;
+	}
+
+	.nav {
 		justify-content: center;
+		padding: 0 1rem;
+	}
+
+	.nav ul {
 		gap: 1rem;
+	}
+
+	.nav ul a {
+		font-size: 0.75rem;
+		white-space: nowrap; /* un lien ne se coupe pas sur deux lignes */
+	}
+
+	h2 {
+		font-size: 1.8rem;
+	}
+}
+
+/* Entre téléphone et ordinateur : 2 cartes par ligne */
+@media (min-width: 769px) and (max-width: 1000px) {
+	.grille-categories {
+		grid-template-columns: repeat(2, 1fr);
 	}
 }

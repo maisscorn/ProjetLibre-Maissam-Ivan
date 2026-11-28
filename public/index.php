@@ -37,21 +37,30 @@ $categories = $categoriesManager->getCategories();
         <div class="grille-categories">
             <?php foreach ($categories as $categorie) { ?>
                 <article class="carte-categorie">
-                    <img src="<?= htmlspecialchars($categorie->getImage() ?? '') ?>" alt="<?= htmlspecialchars($categorie->getNom()) ?>">
-                    <h3><?= htmlspecialchars($categorie->getNom()) ?></h3>
-                    <p><?= htmlspecialchars($categorie->getDescription() ?? '') ?></p>
+                    <!-- Image avec le nom de la catégorie posé dessus -->
+                    <div class="carte-image">
+                        <img src="<?= htmlspecialchars($categorie->getImage() ?? '') ?>" alt="">
+                        <h3><?= htmlspecialchars($categorie->getNom()) ?></h3>
+                    </div>
 
-                    <ul>
-                        <?php foreach ($sportsManager->getSportsParCategorie($categorie->getId()) as $sport) { ?>
-                            <li>
-                                <a href="sport.php?id=<?= htmlspecialchars($sport->getId()) ?>"><?= htmlspecialchars($sport->getNom()) ?></a>
-                            </li>
-                        <?php } ?>
-                    </ul>
+                    <div class="carte-corps">
+                        <p><?= htmlspecialchars($categorie->getDescription() ?? '') ?></p>
+
+                        <!-- Les sports de la catégorie, en pastilles cliquables -->
+                        <ul class="liste-pastilles">
+                            <?php foreach ($sportsManager->getSportsParCategorie($categorie->getId()) as $sport) { ?>
+                                <li>
+                                    <a href="sport.php?id=<?= htmlspecialchars($sport->getId()) ?>"><?= htmlspecialchars($sport->getNom()) ?></a>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </div>
                 </article>
             <?php } ?>
         </div>
     </main>
+
+    <?php require __DIR__ . '/../src/partials/formulaire-inscription.php'; ?>
 
     <footer class="pied">
         <p>Projet réalisé dans le cadre du cours ProgServ2 – HEIG-VD.</p>
