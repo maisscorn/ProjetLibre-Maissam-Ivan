@@ -1,7 +1,8 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
-// Cette page ne sert qu'à traiter le formulaire envoyé en POST.
+// Cette page ne sert qu'à traiter le formulaire (envoyé en POST).
 // Si on y arrive autrement (en tapant l'adresse), on renvoie vers le formulaire.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php#inscription');
@@ -23,27 +24,27 @@ $motDePasse = $_POST['mot_de_passe'] ?? ''; // pas de trim : un espace peut fair
 $erreurs = [];
 
 if ($prenom === '' || mb_strlen($prenom) > 50) {
-    $erreurs[] = "Le prénom est obligatoire (50 caractères maximum).";
+    $erreurs[] = $t['erreur_prenom'];
 }
 
 if ($nom === '' || mb_strlen($nom) > 50) {
-    $erreurs[] = "Le nom est obligatoire (50 caractères maximum).";
+    $erreurs[] = $t['erreur_nom'];
 }
 
 // La date doit exister et être au format AAAA-MM-JJ (format envoyé par <input type="date">)
 $date = DateTime::createFromFormat('Y-m-d', $dateNaissance);
 if ($date === false || $date->format('Y-m-d') !== $dateNaissance) {
-    $erreurs[] = "La date de naissance n'est pas valide.";
+    $erreurs[] = $t['erreur_date'];
 } elseif ($date > new DateTime()) {
-    $erreurs[] = "La date de naissance ne peut pas être dans le futur.";
+    $erreurs[] = $t['erreur_date_futur'];
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 255) {
-    $erreurs[] = "L'adresse e-mail n'est pas valide.";
+    $erreurs[] = $t['erreur_email'];
 }
 
 if (mb_strlen($motDePasse) < 8) {
-    $erreurs[] = "Le mot de passe doit contenir au moins 8 caractères.";
+    $erreurs[] = $t['erreur_mdp'];
 }
 
 // 3. Si tout est valide, on enregistre l'utilisateur
@@ -52,7 +53,7 @@ $utilisateursManager = new UtilisateursManager();
 if (count($erreurs) === 0) {
     // L'e-mail doit être unique (requête préparée dans le manager → pas d'injection SQL)
     if ($utilisateursManager->getUtilisateurParEmail($email) !== null) {
-        $erreurs[] = "Un compte existe déjà avec cette adresse e-mail.";
+        $erreurs[] = $t['erreur_email_pris'];
     }
 }
 
@@ -74,7 +75,7 @@ if (count($erreurs) === 0) {
         $erreurs[] = $e->getMessage();
     } catch (PDOException $e) {
         // Erreur de base de données : on n'affiche pas le détail technique
-        $erreurs[] = "Une erreur est survenue, réessaie plus tard.";
+        $erreurs[] = $t['erreur_serveur'];
     }
 }
 
@@ -88,12 +89,12 @@ $valeurs = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($language) ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription | Sports niches</title>
+    <title><?= htmlspecialchars($t['inscription_titre']) ?> | <?= htmlspecialchars($t['accueil_titre']) ?></title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -103,7 +104,7 @@ $valeurs = [
     <?php require __DIR__ . '/../src/partials/formulaire-inscription.php'; ?>
 
     <footer class="pied">
-        <p>Projet réalisé dans le cadre du cours ProgServ2 – HEIG-VD.</p>
+        <p><?= htmlspecialchars($t['pied']) ?></p>
     </footer>
 </body>
 

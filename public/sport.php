@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
 $sportsManager = new SportsManager();
 $categoriesManager = new CategoriesManager();
@@ -14,7 +15,7 @@ if (isset($_GET['id'])) {
 
 // Validation : un id doit être un nombre positif
 if ($id <= 0) {
-    echo "Identifiant invalide.";
+    echo htmlspecialchars($t['sport_id_invalide']);
     exit();
 }
 
@@ -22,7 +23,7 @@ $sport = $sportsManager->getSport($id);
 
 // Si le sport n'existe pas, on affiche un message et on arrête
 if ($sport === null) {
-    echo "Sport introuvable.";
+    echo htmlspecialchars($t['sport_introuvable']);
     exit();
 }
 
@@ -41,12 +42,12 @@ foreach ($sportsManager->getSportsParCategorie($sport->getIdCategorie()) as $aut
 
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($language) ?>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($sport->getNom()) ?> | Sports niches</title>
+    <title><?= htmlspecialchars($sport->getNom()) ?> | <?= htmlspecialchars($t['accueil_titre']) ?></title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -62,14 +63,14 @@ foreach ($sportsManager->getSportsParCategorie($sport->getIdCategorie()) as $aut
                 <p class="accroche"><?= htmlspecialchars($sport->getAccroche() ?? '') ?></p>
 
                 <ul class="infos-sport">
-                    <li>Catégorie : <?= htmlspecialchars($categorie->getNom()) ?></li>
-                    <li>Origine : <?= htmlspecialchars($sport->getOrigine() ?? '') ?></li>
-                    <li>Joueurs : <?= htmlspecialchars($sport->getJoueurs() ?? '') ?></li>
-                    <li>Terrain : <?= htmlspecialchars($sport->getTerrain() ?? '') ?></li>
-                    <li>Contact : <?= htmlspecialchars($sport->getContact() ?? '') ?></li>
+                    <li><?= htmlspecialchars($t['sport_categorie']) ?> : <?= htmlspecialchars($categorie->getNom()) ?></li>
+                    <li><?= htmlspecialchars($t['sport_origine']) ?> : <?= htmlspecialchars($sport->getOrigine() ?? '') ?></li>
+                    <li><?= htmlspecialchars($t['sport_joueurs']) ?> : <?= htmlspecialchars($sport->getJoueurs() ?? '') ?></li>
+                    <li><?= htmlspecialchars($t['sport_terrain']) ?> : <?= htmlspecialchars($sport->getTerrain() ?? '') ?></li>
+                    <li><?= htmlspecialchars($t['sport_contact']) ?> : <?= htmlspecialchars($sport->getContact() ?? '') ?></li>
                 </ul>
 
-                <h2>En quoi ça consiste</h2>
+                <h2><?= htmlspecialchars($t['sport_description']) ?></h2>
                 <p><?= htmlspecialchars($sport->getDescription()) ?></p>
             </div>
 
@@ -78,7 +79,7 @@ foreach ($sportsManager->getSportsParCategorie($sport->getIdCategorie()) as $aut
             <?php } ?>
         </section>
 
-        <h2>Les règles de base</h2>
+        <h2><?= htmlspecialchars($t['sport_regles']) ?></h2>
         <ul>
             <?php foreach ($sport->enListe($sport->getRegles()) as $regle) { ?>
                 <li><?= htmlspecialchars($regle) ?></li>
@@ -92,14 +93,14 @@ foreach ($sportsManager->getSportsParCategorie($sport->getIdCategorie()) as $aut
             <?php } ?>
 
             <div>
-                <h2>Matériel</h2>
+                <h2><?= htmlspecialchars($t['sport_materiel']) ?></h2>
                 <ul>
                     <?php foreach ($sport->enListe($sport->getMateriel()) as $element) { ?>
                         <li><?= htmlspecialchars($element) ?></li>
                     <?php } ?>
                 </ul>
 
-                <h2>Les qualités nécessaires</h2>
+                <h2><?= htmlspecialchars($t['sport_qualites']) ?></h2>
                 <ul>
                     <?php foreach ($sport->enListe($sport->getQualites()) as $qualite) { ?>
                         <li><?= htmlspecialchars($qualite) ?></li>
@@ -109,7 +110,7 @@ foreach ($sportsManager->getSportsParCategorie($sport->getIdCategorie()) as $aut
         </section>
 
         <?php if (count($autresSports) > 0) { ?>
-            <h2>Dans la même catégorie</h2>
+            <h2><?= htmlspecialchars($t['sport_meme_categorie']) ?></h2>
             <div class="meme-categorie">
                 <?php foreach ($autresSports as $autre) { ?>
                     <a class="bouton" href="sport.php?id=<?= htmlspecialchars($autre->getId()) ?>"><?= htmlspecialchars($autre->getNom()) ?></a>
