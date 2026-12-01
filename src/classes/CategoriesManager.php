@@ -2,9 +2,21 @@
 
 class CategoriesManager {
     private $database;
+    private string $langue;
 
-    public function __construct() {
+    // On donne la langue choisie au manager (par défaut : français)
+    public function __construct(string $langue = 'fr') {
         $this->database = new Database();
+        $this->langue = $langue;
+    }
+
+    // Renvoie le texte d'un champ dans la langue choisie.
+    // Si la traduction anglaise n'existe pas, on garde le français.
+    private function traduire(array $data, string $champ): ?string {
+        if ($this->langue === 'en' && !empty($data[$champ . '_en'])) {
+            return $data[$champ . '_en'];
+        }
+        return $data[$champ];
     }
 
     public function getCategories(): array {
@@ -22,8 +34,8 @@ class CategoriesManager {
         $categories = array_map(function ($categorieData) {
             return new Categorie(
                 $categorieData['id_categorie'],
-                $categorieData['nom'],
-                $categorieData['description'],
+                $this->traduire($categorieData, 'nom'),
+                $this->traduire($categorieData, 'description'),
                 $categorieData['image']
             );
         }, $categories);
@@ -54,8 +66,8 @@ class CategoriesManager {
 
         return new Categorie(
             $categorieData['id_categorie'],
-            $categorieData['nom'],
-            $categorieData['description'],
+            $this->traduire($categorieData, 'nom'),
+            $this->traduire($categorieData, 'description'),
             $categorieData['image']
         );
     }

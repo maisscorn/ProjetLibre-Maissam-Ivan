@@ -2,8 +2,8 @@
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
-$sportsManager = new SportsManager();
-$categoriesManager = new CategoriesManager();
+$sportsManager = new SportsManager($language);
+$categoriesManager = new CategoriesManager($language);
 
 // Récupération de l'identifiant du sport dans l'URL (sport.php?id=3)
 if (isset($_GET['id'])) {
