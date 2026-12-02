@@ -3,8 +3,8 @@ require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
 // Création des managers (les classes sont chargées par l'autoloader)
-$categoriesManager = new CategoriesManager();
-$sportsManager = new SportsManager();
+$categoriesManager = new CategoriesManager($language);
+$sportsManager = new SportsManager($language);
 
 // Récupération de toutes les catégories
 $categories = $categoriesManager->getCategories();
