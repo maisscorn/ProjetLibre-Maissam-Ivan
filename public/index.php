@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + $estAdmin + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
 // Création des managers (les classes sont chargées par l'autoloader)
@@ -61,7 +62,14 @@ $categories = $categoriesManager->getCategories();
         </div>
     </main>
 
-    <?php require __DIR__ . '/../src/partials/formulaire-inscription.php'; ?>
+    <?php
+    // Connecté : message de bienvenue. Pas connecté : formulaire d'inscription.
+    if ($estConnecte) {
+        require __DIR__ . '/../src/partials/bienvenue.php';
+    } else {
+        require __DIR__ . '/../src/partials/formulaire-inscription.php';
+    }
+    ?>
 
     <footer class="pied">
         <p><?= htmlspecialchars($t['pied']) ?></p>

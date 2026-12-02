@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + $estAdmin + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 
 // Cette page ne sert qu'à traiter le formulaire (envoyé en POST).

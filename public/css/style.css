@@ -15,7 +15,8 @@
    10. Formulaire d'ajout de sport
    11. Liste des favoris
    12. Pied de page
-   13. Petits écrans (téléphone)
+   13. Connexion, bienvenue et déconnexion
+   14. Petits écrans (téléphone)
    ========================================================= */
 
 /* ---------- 1. Polices ----------
@@ -274,12 +275,39 @@ h3 {
 	padding: 0.8rem 2.5rem;
 	border: none;
 	border-radius: 999px; /* très grand rayon = forme de pilule */
+	line-height: 1.5; /* même hauteur pour un <a> et un <button> */
 	cursor: pointer;
 	transition: transform 0.2s; /* rend l'effet de survol progressif */
 }
 
 .bouton:hover {
 	transform: scale(1.05); /* le bouton grossit légèrement */
+}
+
+/* Bouton transparent avec une bordure (action secondaire, ex. « Annuler ») */
+.bouton-contour {
+	background-color: transparent;
+	color: inherit; /* prend la couleur du texte autour */
+	border: 2px solid currentColor;
+}
+
+/* Bouton bleu nuit, pour les pages à fond jaune */
+.bouton-sombre {
+	background-color: var(--bleu-nuit);
+	color: var(--jaune);
+}
+
+/* Bouton qui ressemble à un simple lien souligné */
+.bouton-texte {
+	background: none;
+	border: none;
+	padding: 0;
+	font-family: var(--police-texte);
+	font-weight: 700;
+	font-size: 0.85rem;
+	color: inherit;
+	text-decoration: underline;
+	cursor: pointer;
 }
 
 /* Variantes de couleur pour le formulaire d'ajout de sport */
@@ -438,6 +466,17 @@ h3 {
 	border-radius: 16px;
 }
 
+/* « Par Prénom Nom » sous le titre */
+.auteur {
+	margin: 0 0 0.5rem;
+	font-size: 0.9rem;
+	opacity: 0.85; /* un peu plus discret que le reste du texte */
+}
+
+.auteur strong {
+	color: var(--jaune);
+}
+
 /* Phrase d'accroche en italique sous le titre */
 .accroche {
 	font-style: italic;
@@ -467,6 +506,14 @@ h3 {
 	grid-template-columns: 1fr 1fr;
 	gap: 2rem;
 	margin-top: 2rem;
+}
+
+/* Boutons « Ajouter aux favoris » et « Modifier » sous l'accroche */
+.actions-sport {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem;
+	margin: 1rem 0;
 }
 
 /* Boutons « Dans la même catégorie » côte à côte */
@@ -612,25 +659,194 @@ h3 {
 .actions-formulaire .bouton {
 	min-width: 200px;
 	padding: 1rem 2rem;
+	text-align: center;
+}
+
+/* Les boutons colorés gardent un texte foncé, même sur la page admin */
+.actions-formulaire .bouton-valider,
+.actions-formulaire .bouton-modifier,
+.actions-formulaire .bouton-supprimer {
+	color: var(--bleu-nuit);
+}
+
+/* Petite aide à côté d'un libellé (« Un élément par ligne ») */
+.form-sport small {
+	font-weight: 400;
+	text-transform: none;
+	font-size: 0.75rem;
+}
+
+/* Le titre est un grand champ, sans fond, souligné (comme « TITRE » sur la maquette) */
+.form-sport .champ-titre,
+.theme-sombre .form-sport .champ-titre {
+	background-color: transparent;
+	color: inherit;
+	border-bottom: 2px solid currentColor;
+	border-radius: 0;
+	text-transform: uppercase;
+}
+
+/* Infos courtes : « Origine : ______ » sur une ligne (grille à 2 colonnes) */
+.infos-form {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 0.4rem 0.8rem;
+	margin: 1rem 0 0 2rem;
+}
+
+.form-sport .infos-form label {
+	margin: 0;
+	text-transform: none;
+	font-size: 0.9rem;
+}
+
+/* Champs soulignés, sans fond */
+.form-sport .infos-form input,
+.theme-sombre .form-sport .infos-form input {
+	background-color: transparent;
+	color: inherit;
+	border-bottom: 1px solid currentColor;
+	border-radius: 0;
+	padding: 0.2rem;
+}
+
+/* Zone d'image (l'appareil photo de la maquette).
+   « .form-sport » devant : sinon la règle « .form-sport label » (plus précise) gagnerait. */
+.form-sport .zone-image {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	min-height: 320px;
+	padding: 1.5rem;
+	background-color: var(--blanc);
+	color: var(--bleu-nuit);
+	border-radius: 16px;
+	text-align: center;
+	font-size: 0.85rem;
+	font-weight: 400;
+	text-transform: none;
+	margin: 0;
+	cursor: pointer;
+}
+
+.icone-photo {
+	font-size: 5rem;
+	line-height: 1;
+}
+
+/* Le champ fichier reste visible, mais sans le fond coloré des autres champs */
+.form-sport .zone-image input,
+.theme-sombre .form-sport .zone-image input {
+	background: none;
+	color: var(--bleu-nuit);
+	max-width: 100%;
+}
+
+/* Boîte pour les erreurs et la confirmation de suppression */
+.boite-message {
+	background-color: var(--blanc);
+	color: var(--bleu-nuit);
+	padding: 0.8rem 1rem;
+	border-radius: 8px;
+}
+
+.message-erreur.boite-message {
+	color: var(--rouge);
+	font-weight: 700;
+}
+
+.confirmation {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+	border: 3px solid var(--rouge);
+}
+
+.confirmation p {
+	margin: 0;
+	flex-basis: 100%; /* le texte prend toute la ligne, les boutons passent dessous */
+	font-weight: 700;
 }
 
 /* ---------- 11. Liste des favoris ---------- */
 
-.favoris {
+/* Un groupe = une catégorie avec ses sports favoris */
+.groupe-favoris {
+	margin-top: 2.5rem;
+}
+
+/* Nom de la catégorie : petit titre avec un trait dessous */
+.groupe-favoris h2 {
+	font-size: 1.4rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--jaune);
+}
+
+/* Cartes : autant de colonnes que possible, de 240px minimum chacune */
+.grille-favoris {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 2rem;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1.5rem;
 }
 
-/* Trait au-dessus de la liste */
-.liste-favoris {
-	border-top: 1px solid var(--bleu-nuit);
-	padding-top: 0.5rem;
-	font-size: 0.9rem;
+.carte-favori {
+	background-color: var(--blanc);
+	color: var(--bleu-nuit); /* texte foncé sur la carte blanche (la page est sombre) */
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 14px rgba(51, 54, 82, 0.2);
+	transition: transform 0.25s;
+	display: flex;
+	flex-direction: column;
 }
 
-.liste-favoris a {
-	color: var(--bleu-nuit);
+.carte-favori:hover {
+	transform: translateY(-6px) rotate(-1deg); /* petit effet « carte qu'on soulève » */
+}
+
+.carte-favori img {
+	width: 100%;
+	height: 160px;
+	object-fit: cover;
+}
+
+.carte-favori-corps {
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1; /* toutes les cartes d'une ligne ont la même hauteur */
+}
+
+.carte-favori-corps p {
+	font-size: 0.85rem;
+	flex-grow: 1; /* pousse les boutons tout en bas de la carte */
+}
+
+.carte-favori-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.carte-favori-actions .bouton {
+	padding: 0.5rem 1.2rem;
+	font-size: 0.8rem;
+}
+
+.carte-favori-actions form {
+	margin: 0;
+}
+
+/* Aucun favori */
+.favoris-vide {
+	text-align: center;
+	padding: 3rem 1rem;
+	font-size: 1.1rem;
 }
 
 /* ---------- 12. Pied de page ---------- */
@@ -644,7 +860,41 @@ h3 {
 	border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* ---------- 13. Petits écrans ----------
+/* ---------- 13. Connexion, bienvenue et déconnexion ---------- */
+
+/* Bloc « Bienvenue » en bas de l'accueil (utilisateur connecté) */
+.bienvenue {
+	text-align: center;
+	max-width: 750px;
+}
+
+/* Boutons côte à côte, qui passent à la ligne si besoin */
+.actions-bienvenue {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+/* Page « Se déconnecter » : texte à gauche, image à droite */
+.deconnexion {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3rem;
+	align-items: center;
+	min-height: calc(100vh - var(--hauteur-nav) - 2rem);
+}
+
+.deconnexion img {
+	border-radius: 16px;
+}
+
+.deconnexion .actions-bienvenue {
+	justify-content: flex-start;
+}
+
+/* ---------- 14. Petits écrans ----------
    En dessous de 768px de large, toutes les grilles passent
    sur une seule colonne pour rester lisibles sur téléphone. */
 @media (max-width: 768px) {
@@ -653,8 +903,23 @@ h3 {
 	.sport-entete,
 	.sport-bas,
 	.inscription-grille,
-	.favoris {
+	.deconnexion {
 		grid-template-columns: 1fr;
+	}
+
+	/* Plus de liens dans la nav : elle passe sur deux lignes */
+	:root {
+		--hauteur-nav: 90px;
+	}
+
+	.nav ul {
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: 0.3rem;
+	}
+
+	.infos-form {
+		margin-left: 0;
 	}
 
 	/* Sur téléphone, l'image et le texte sont l'un sous l'autre */
