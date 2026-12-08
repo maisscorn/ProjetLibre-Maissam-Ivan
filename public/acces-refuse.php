@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../src/i18n/langue.php';
 // Page « Accès refusé », réutilisée par toutes les pages protégées.
 //
 // Utilisation (en haut d'une page, après session.php et langue.php) :
