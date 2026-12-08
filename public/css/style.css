@@ -17,6 +17,8 @@
    12. Pied de page
    13. Connexion, bienvenue et déconnexion
    14. Petits écrans (téléphone)
+   15. Page admin
+   16. Page « Accès refusé » (401 / 403)
    ========================================================= */
 
 /* ---------- 1. Polices ----------
@@ -972,34 +974,111 @@ h3 {
 	.grille-categories {
 		grid-template-columns: repeat(2, 1fr);
 	}
+}
 
-	/* ---------- Page admin ---------- */
-	.section-admin {
-		margin-top: 2.5rem;
+/* ---------- 15. Page admin ----------
+   (en dehors des @media : ces styles s'appliquent sur toutes les tailles d'écran) */
+
+.section-admin {
+	margin-top: 2.5rem;
+}
+
+.tableau-admin {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1rem;
+}
+
+.tableau-admin th,
+.tableau-admin td {
+	padding: 0.75rem;
+	text-align: left;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+	vertical-align: middle;
+}
+
+.tableau-admin td .bouton {
+	margin-right: 0.5rem;
+}
+
+.form-role {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+/* ---------- 16. Page « Accès refusé » (401 / 403) ----------
+   Elle réutilise la mise en page de « Se déconnecter » (.deconnexion) :
+   texte à gauche, image à droite. On ajoute juste le gros numéro. */
+
+/* Le gros numéro 401 / 403, en jaune, avec la police des titres */
+.code-erreur {
+	font-family: var(--police-titre);
+	font-size: 8rem;
+	line-height: 1;
+	color: var(--jaune);
+	margin: 0;
+}
+
+.page-erreur h1 {
+	margin-top: 0.5rem;
+}
+
+/* L'image de l'intrus : comme une photo polaroid collée de travers */
+.carte-stop {
+	background: var(--blanc);
+	color: var(--bleu-nuit);
+	padding: 1rem 1rem 1.5rem;
+	margin: 0 auto;
+	max-width: 420px;
+	border-radius: 6px;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+	transform: rotate(4deg); /* penchée */
+	animation: secouer 2.5s ease-in-out infinite;
+}
+
+.carte-stop img {
+	display: block;
+	width: 100%;
+	border-radius: 0;
+}
+
+/* La légende, écrite comme à la main sous la photo */
+.carte-stop figcaption {
+	margin-top: 1rem;
+	text-align: center;
+	font-weight: 700;
+	font-size: 1rem;
+}
+
+/* Petit « non non non » : la photo se balance de gauche à droite.
+   @keyframes décrit les étapes de l'animation (0 % = début, 100 % = fin). */
+@keyframes secouer {
+	0%,
+	100% {
+		transform: rotate(4deg);
+	}
+	50% {
+		transform: rotate(-2deg);
+	}
+}
+
+/* Accessibilité : si l'utilisateur a demandé moins d'animations dans son système,
+   la photo reste immobile */
+@media (prefers-reduced-motion: reduce) {
+	.carte-stop {
+		animation: none;
+	}
+}
+
+/* Sur téléphone : numéro plus petit (la grille passe déjà sur une colonne grâce à .deconnexion) */
+@media (max-width: 768px) {
+	.code-erreur {
+		font-size: 5rem;
 	}
 
-	.tableau-admin {
-		width: 100%;
-		border-collapse: collapse;
-		margin-top: 1rem;
-	}
-
-	.tableau-admin th,
-	.tableau-admin td {
-		padding: 0.75rem;
-		text-align: left;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-		vertical-align: middle;
-	}
-
-	.tableau-admin td .bouton {
-		margin-right: 0.5rem;
-	}
-
-	.form-role {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
-		flex-wrap: wrap;
+	.carte-stop {
+		max-width: 280px;
 	}
 }

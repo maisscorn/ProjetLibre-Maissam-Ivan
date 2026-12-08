@@ -145,6 +145,18 @@ $translations = [
         'admin_succes' => 'Le rôle a bien été modifié.',
         'admin_erreur_soi' => 'Tu ne peux pas changer ton propre rôle.',
         'admin_erreur_role' => 'Rôle invalide.',
+
+        // Page « Accès refusé » (401 / 403)
+        'acces_titre_connexion' => 'Page réservée aux membres',
+        'acces_texte_connexion' => "Pour voir cette page, il faut être connecté·e. Connecte-toi ou crée un compte en quelques secondes !",
+        'acces_titre_admin' => 'Accès interdit',
+        'acces_texte_admin' => "Cette page est réservée aux administrateur·rices. Tu peux continuer à découvrir les sports niches depuis l'accueil.",
+        'acces_accueil' => "Retour à l'accueil",
+        'acces_legende_connexion' => "Toi, qui essaies d'entrer sans être connecté·e 😭",
+        'acces_legende_admin' => "Toi, en train de te glisser dans la page admin 👀",
+
+        // Page d'un sport (visiteur)
+        'sport_connecte_favoris' => 'Se connecter pour ajouter aux favoris',
     ],
 
     'en' => [
@@ -287,5 +299,17 @@ $translations = [
         'admin_succes' => 'The role has been updated.',
         'admin_erreur_soi' => "You can't change your own role.",
         'admin_erreur_role' => 'Invalid role.',
+
+        // "Access denied" page (401 / 403)
+        'acces_titre_connexion' => 'Members only',
+        'acces_texte_connexion' => 'You need to be logged in to see this page. Log in or create an account in a few seconds!',
+        'acces_titre_admin' => 'Access forbidden',
+        'acces_texte_admin' => 'This page is for administrators only. You can keep discovering niche sports from the home page.',
+        'acces_accueil' => 'Back to home',
+        'acces_legende_connexion' => 'You, trying to get in without logging in 😭',
+        'acces_legende_admin' => 'You, sneaking into the admin page 👀',
+
+        // Sport page (visitor)
+        'sport_connecte_favoris' => 'Log in to add to favourites',
     ],
 ];

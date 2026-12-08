@@ -7,7 +7,9 @@ require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes t
 
 // Il faut être connecté pour ajouter un sport
 if (!$estConnecte) {
-    header('Location: connexion.php');
+    // Pas connecté : page « Accès refusé » (code 401) avec les boutons pour se connecter
+    $raison = 'connexion';
+    require __DIR__ . '/../src/partials/acces-refuse.php';
     exit();
 }
 
@@ -21,9 +23,9 @@ $sportModifie = null;
 
 if ($idModifie > 0) {
     if (!$estAdmin) {
-        // Refuse l'accès avec une erreur 403 Forbidden (cours 08)
-        http_response_code(403);
-        echo htmlspecialchars($t['erreur_acces']);
+        // Connecté mais pas admin : page « Accès refusé » (code 403 Forbidden, cours 08)
+        $raison = 'admin';
+        require __DIR__ . '/../src/partials/acces-refuse.php';
         exit();
     }
 
@@ -118,8 +120,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'supprimer' || $action === 'confirmer-suppression') {
         // Suppression : seulement un admin, et seulement un sport existant
         if (!$estAdmin || $sportModifie === null) {
-            http_response_code(403);
-            echo htmlspecialchars($t['erreur_acces']);
+            $raison = 'admin';
+            require __DIR__ . '/../src/partials/acces-refuse.php';
             exit();
         }
 

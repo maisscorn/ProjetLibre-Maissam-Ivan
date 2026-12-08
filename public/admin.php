@@ -7,14 +7,17 @@ require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes t
 
 // Authentification : il faut être connecté
 if (!$estConnecte) {
-    header('Location: connexion.php');
+    // Pas connecté : page « Accès refusé » (code 401) avec les boutons pour se connecter
+    $raison = 'connexion';
+    require __DIR__ . '/../src/partials/acces-refuse.php';
     exit();
 }
 
 // Autorisation : il faut être administrateur (sinon 403 Forbidden)
 if (!$estAdmin) {
-    http_response_code(403);
-    echo htmlspecialchars($t['erreur_acces']);
+    // Connecté mais pas admin : page « Accès refusé » (code 403 Forbidden, cours 08)
+    $raison = 'admin';
+    require __DIR__ . '/../src/partials/acces-refuse.php';
     exit();
 }
 
