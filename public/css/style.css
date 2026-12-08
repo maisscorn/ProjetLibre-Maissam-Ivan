@@ -795,7 +795,9 @@ h3 {
 
 .carte-favori {
 	background-color: var(--blanc);
-	color: var(--bleu-nuit); /* texte foncé sur la carte blanche (la page est sombre) */
+	color: var(
+		--bleu-nuit
+	); /* texte foncé sur la carte blanche (la page est sombre) */
 	border-radius: 16px;
 	overflow: hidden;
 	box-shadow: 0 4px 14px rgba(51, 54, 82, 0.2);
