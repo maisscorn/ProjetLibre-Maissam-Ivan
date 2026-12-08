@@ -73,4 +73,48 @@ class UtilisateursManager {
 
         return null;
     }
+
+    // Tous les utilisateurs, pour la page admin (triés par nom)
+    public function getUtilisateurs(): array {
+        // Définition de la requête SQL pour récupérer tous les utilisateurs
+        $sql = "SELECT * FROM utilisateur ORDER BY nom, prenom";
+
+        // Préparation et exécution de la requête SQL
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->execute();
+
+        // Transformation des tableaux associatifs en objets Utilisateur
+        return array_map(function ($utilisateurData) {
+            return new Utilisateur(
+                $utilisateurData['id_utilisateur'],
+                $utilisateurData['nom'],
+                $utilisateurData['prenom'],
+                $utilisateurData['date_naissance'],
+                $utilisateurData['email'],
+                $utilisateurData['mot_de_passe'],
+                $utilisateurData['role']
+            );
+        }, $stmt->fetchAll());
+    }
+
+    // Change le rôle d'un utilisateur ('utilisateur' ou 'admin')
+    public function changerRole(int $id, string $role): bool {
+        // On n'accepte que les deux rôles connus
+        if ($role !== Utilisateur::ROLE_UTILISATEUR && $role !== Utilisateur::ROLE_ADMIN) {
+            throw new InvalidArgumentException("Le rôle doit être 'utilisateur' ou 'admin'.");
+        }
+
+        // Définition de la requête SQL pour modifier le rôle
+        $sql = "UPDATE utilisateur SET role = :role WHERE id_utilisateur = :id";
+
+        // Préparation de la requête SQL
+        $stmt = $this->database->getPdo()->prepare($sql);
+
+        // Lien avec les paramètres
+        $stmt->bindValue(':role', $role);
+        $stmt->bindValue(':id', $id);
+
+        // Exécution de la requête SQL
+        return $stmt->execute();
+    }
 }

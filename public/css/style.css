@@ -972,4 +972,34 @@ h3 {
 	.grille-categories {
 		grid-template-columns: repeat(2, 1fr);
 	}
+
+	/* ---------- Page admin ---------- */
+	.section-admin {
+		margin-top: 2.5rem;
+	}
+
+	.tableau-admin {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 1rem;
+	}
+
+	.tableau-admin th,
+	.tableau-admin td {
+		padding: 0.75rem;
+		text-align: left;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+		vertical-align: middle;
+	}
+
+	.tableau-admin td .bouton {
+		margin-right: 0.5rem;
+	}
+
+	.form-role {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		flex-wrap: wrap;
+	}
 }
