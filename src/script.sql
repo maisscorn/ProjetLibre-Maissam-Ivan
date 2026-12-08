@@ -20,7 +20,10 @@ CREATE TABLE categorie (
     id_categorie INT AUTO_INCREMENT PRIMARY KEY,
     nom          VARCHAR(100) NOT NULL UNIQUE,
     description  TEXT,
-    image        VARCHAR(255)                  -- image de la carte sur l'accueil
+    image        VARCHAR(255),                 -- image de la carte sur l'accueil
+    -- Traductions anglaises (NULL = pas encore traduit, on affiche le français)
+    nom_en         VARCHAR(100),
+    description_en TEXT
 );
 
 CREATE TABLE sport (
@@ -35,8 +38,21 @@ CREATE TABLE sport (
     regles       TEXT NOT NULL,                -- une règle par ligne
     materiel     TEXT,                         -- un élément par ligne
     qualites     TEXT,                         -- une qualité par ligne
+    -- Traductions anglaises (NULL = pas encore traduit, on affiche le français)
+    nom_en         VARCHAR(100),
+    accroche_en    VARCHAR(255),
+    origine_en     VARCHAR(255),
+    joueurs_en     VARCHAR(255),
+    terrain_en     VARCHAR(255),
+    contact_en     VARCHAR(255),
+    description_en TEXT,
+    regles_en      TEXT,
+    materiel_en    TEXT,
+    qualites_en    TEXT,
     id_categorie INT NOT NULL,
-    FOREIGN KEY (id_categorie) REFERENCES categorie(id_categorie)
+    id_auteur    INT,                          -- utilisateur qui a créé le sport (NULL = équipe)
+    FOREIGN KEY (id_categorie) REFERENCES categorie(id_categorie),
+    FOREIGN KEY (id_auteur) REFERENCES utilisateur(id_utilisateur) ON DELETE SET NULL
 );
 
 CREATE TABLE image (
@@ -368,3 +384,545 @@ INSERT INTO image (url, legende, id_sport) VALUES
     ('img/kin-ball-2.jpg', 'Kin-Ball en action', 22),
     ('img/jorkyball-1.jpg', 'Jorkyball', 23),
     ('img/jorkyball-2.jpg', 'Jorkyball en action', 23);
+
+-- Traductions anglaises du contenu (catégories et sports)
+-- On remplit les colonnes *_en ajoutées aux tables categorie et sport.
+
+-- Catégories
+UPDATE categorie SET nom_en = '“Video games in real life”', description_en = 'Sports that bring the world of a game, film or book to real life. They keep the fun, quirky side of a video game, but with real physical effort.' WHERE id_categorie = 1;
+UPDATE categorie SET nom_en = '“Weird object” sports', description_en = 'Disciplines built around an unlikely object (a wooden horse, a tree trunk, a rubber boot). The idea is simple, but technique and strength matter more than you might think.' WHERE id_categorie = 2;
+UPDATE categorie SET nom_en = '“Extreme but little-known” sports', description_en = 'Activities that play with balance, heights, water or the city, between risk-taking and technical mastery.' WHERE id_categorie = 3;
+UPDATE categorie SET nom_en = 'Unusual “races”', description_en = 'Races where the classic sprint is replaced by an object or an absurd challenge, in a festive but competitive atmosphere.' WHERE id_categorie = 4;
+UPDATE categorie SET nom_en = 'Hybrid sports', description_en = 'Mixes of several existing sports or rules, like volleyball on a trampoline or football with a giant ball. They rely on coordination, teamwork and showmanship.' WHERE id_categorie = 5;
+
+-- Sports (on retrouve chaque sport grâce à son nom français, qui est unique)
+UPDATE sport SET
+    nom_en = 'Quidditch (Quadball)',
+    accroche_en = 'The sport born from the Harry Potter saga, played with a broom between your legs.',
+    origine_en = 'United States, 2005 (Middlebury College, Vermont)',
+    joueurs_en = '7 per team on the field',
+    terrain_en = 'Oval of about 55 × 33 m, with 3 hoops at each end',
+    contact_en = 'Yes, regulated tackles',
+    description_en = 'Quadball is the real-life version of the Quidditch imagined in Harry Potter. Players run with a broom (a simple pipe) held between their legs, which forces them to play one-handed and makes every action harder than it looks.
+
+It is a mix of rugby, handball and dodgeball: you pass a ball, shoot through hoops and dodge projectiles. It is played in mixed teams, with rules that promote gender equality.',
+    regles_en = 'The quaffle (a deflated volleyball) is scored through one of the three opposing hoops: 10 points.
+Three dodgeballs, the bludgers, are used to knock opponents out of play. A player who is hit must go back and touch their own hoops before rejoining the game.
+The snitch is a neutral player dressed in yellow, with a ball attached to their back. Catching it earns a big points bonus and ends the match.
+The broom must stay between the legs during the whole action.',
+    materiel_en = 'A broom (PVC pipe)
+A quaffle and three bludgers
+Six fixed hoops
+A jersey and a mouthguard recommended',
+    qualites_en = 'Endurance and speed
+One-handed coordination
+Tactical sense
+Team communication'
+WHERE nom = 'Quidditch (Quadball)';
+
+UPDATE sport SET
+    nom_en = 'Bubble football',
+    accroche_en = 'Football played while trapped inside a big inflatable bubble.',
+    origine_en = 'Norway, early 2010s',
+    joueurs_en = 'Usually 5 against 5',
+    terrain_en = 'Small football or futsal pitch',
+    contact_en = 'Yes, that is the whole point',
+    description_en = 'Each player puts on a transparent inflatable bubble that covers the upper body and head, only the legs stick out. The goal is the same as in football: score in the opposing goal.
+
+The difference is that you can crash into opponents without getting hurt. The impacts make players bounce, roll on the ground and turn every match into a show. Games are short, because running in a bubble is exhausting.',
+    regles_en = 'Goals are scored like in football, with the feet.
+Charges are allowed, but not from behind or on a player who is already down.
+Hands stay inside the bubble: you never touch the ball with your hands.
+Matches are played in periods of a few minutes, with lots of breaks.',
+    materiel_en = 'One inflatable bubble per player
+A football
+Two small goals
+Sports shoes',
+    qualites_en = 'Balance
+Endurance
+Courage in contact
+Sense of humour'
+WHERE nom = 'Bubble football';
+
+UPDATE sport SET
+    nom_en = 'Chessboxing',
+    accroche_en = 'One round of chess, one round of boxing: brains and fists.',
+    origine_en = 'Germany (Berlin), 2003, based on Enki Bilal''s comic “Froid Équateur”',
+    joueurs_en = '1 against 1',
+    terrain_en = 'A boxing ring with a chess table',
+    contact_en = 'Yes, during the boxing rounds',
+    description_en = 'Chessboxing alternates rounds of chess and rounds of boxing. The idea comes from a comic by Enki Bilal, before it was turned into a real sport by Dutch artist Iepe Rubingh.
+
+The whole challenge is to think calmly about a chess game right after taking punches, with your heart still racing. You can win by checkmate as well as by knockout.',
+    regles_en = 'The match alternates rounds, starting with chess (up to 11 rounds in total).
+You win by checkmate, knockout, retirement or if your opponent runs out of time at chess.
+During chess, players wear noise-cancelling headphones so they cannot hear the crowd.
+If nobody wins, the judges pick the winner.',
+    materiel_en = 'A boxing ring
+Gloves and a mouthguard
+A chessboard and a clock
+Noise-cancelling headphones',
+    qualites_en = 'Focus
+Endurance
+Stress management
+Good level in both chess and boxing'
+WHERE nom = 'Chessboxing';
+
+UPDATE sport SET
+    nom_en = 'Hobby horsing',
+    accroche_en = 'Horse riding without a horse, with a stick horse and lots of style.',
+    origine_en = 'Finland, 2000s (first national championships in 2012)',
+    joueurs_en = 'Individual',
+    terrain_en = 'Obstacle course, indoors or outdoors',
+    contact_en = 'No',
+    description_en = 'Hobby horsing copies equestrian events, but the horse is replaced by a stick horse: a fabric horse head attached to the end of a pole.
+
+Riders jump obstacles and perform dressage figures while imitating the horse''s gaits (walk, trot, gallop). Many make their own horse, which is part of the fun.',
+    regles_en = 'The horse must stay between the legs for the whole course.
+In show jumping, every knocked-down bar or refusal gives penalties.
+In dressage, the jury scores precision, rhythm and elegance.
+The fastest and cleanest round wins.',
+    materiel_en = 'A stick horse
+Adjustable obstacles
+A riding outfit (optional)',
+    qualites_en = 'Jumping power and flexibility
+Sense of rhythm
+Endurance
+Creativity'
+WHERE nom = 'Hobby horsing';
+
+UPDATE sport SET
+    nom_en = 'Sheaf toss',
+    accroche_en = 'Throwing a bag of straw as high as possible with a pitchfork.',
+    origine_en = 'Scotland, Highland games and farm fairs (“sheaf toss”)',
+    joueurs_en = 'Individual',
+    terrain_en = 'Two posts and an adjustable horizontal bar',
+    contact_en = 'No',
+    description_en = 'Using a pitchfork, the athlete must throw a burlap bag filled with straw over a bar set up high, a bit like the high jump but with an object.
+
+The movement comes from farm work, when bales were loaded onto carts. Today it is one of the highlight events of the Highland games.',
+    regles_en = 'Each athlete has several attempts to get the bag over the bar.
+The bar goes up after each successful round.
+After several failures at the same height, the athlete is eliminated.
+Whoever throws the bag the highest wins.',
+    materiel_en = 'A pitchfork
+A burlap bag filled with straw
+Two posts and a bar',
+    qualites_en = 'Leg and back power
+Coordination
+Throwing technique'
+WHERE nom = 'Lancer de botte de paille';
+
+UPDATE sport SET
+    nom_en = 'Caber toss',
+    accroche_en = 'Flipping a tree trunk several metres long, perfectly straight.',
+    origine_en = 'Scotland, Highland games',
+    joueurs_en = 'Individual',
+    terrain_en = 'A grass field',
+    contact_en = 'No',
+    description_en = 'The athlete lifts a long trimmed tree trunk (the “caber”), holds it upright against their body, runs a few steps and then throws it so it flips over end to end.
+
+Contrary to what you might think, the goal is not to throw it as far as possible: the trunk should land as straight as possible, like a clock hand pointing at twelve.',
+    regles_en = 'The trunk must land on the end opposite to the one that was held.
+The jury scores the direction of the fall: a perfect throw points to “twelve o''clock”.
+Each athlete has several attempts.
+A trunk that does not fully flip over is scored according to the angle reached.',
+    materiel_en = 'A trunk about 5 to 6 m long, weighing several dozen kilos
+The traditional kilt',
+    qualites_en = 'Strength
+Balance
+Core strength
+Precise technique'
+WHERE nom = 'Lancer de tronc (Caber toss)';
+
+UPDATE sport SET
+    nom_en = 'Welly wanging',
+    accroche_en = 'The javelin throw, rain boot version.',
+    origine_en = 'Finland and United Kingdom (“welly wanging”)',
+    joueurs_en = 'Individual',
+    terrain_en = 'A grass throwing lane',
+    contact_en = 'No',
+    description_en = 'The idea is simple: throw a rubber boot as far as possible. Born at village fairs, this sport now has official competitions and even world championships.
+
+Every thrower has their own technique: over the shoulder, spinning like a hammer throw, or one-handed forward. The shape of the boot makes its flight hard to control.',
+    regles_en = 'You throw from behind a line, without crossing it.
+The boot must land inside the throwing lane.
+The distance is measured to where the boot first touches the ground.
+Each thrower has several attempts, only the best one counts.',
+    materiel_en = 'A regulation rubber boot
+A measuring tape',
+    qualites_en = 'Coordination
+Arm power
+Technique
+Consistency'
+WHERE nom = 'Lancer de bottes en caoutchouc';
+
+UPDATE sport SET
+    nom_en = 'Bare-hand Basque pelota',
+    accroche_en = 'Hitting a hard ball against a wall, with no racket or glove.',
+    origine_en = 'Basque Country (France and Spain)',
+    joueurs_en = '1 against 1 or 2 against 2',
+    terrain_en = 'A fronton (wall), outdoors or indoors',
+    contact_en = 'No',
+    description_en = 'The pelota is a small, very hard ball covered with leather. In the bare-hand version, players hit it against a wall with the palm of their hand, without any tool.
+
+It is the most traditional form of Basque pelota. It requires toughened hands: players protect their fingers with tape, but the impacts still hurt.',
+    regles_en = 'The ball must hit the wall above the marked line.
+After the wall, it must not bounce more than once before being returned.
+A fault gives the point to the opponent.
+The game is played up to a number of points set in advance.',
+    materiel_en = 'A leather pelota
+Protective tape for the hands
+A fronton',
+    qualites_en = 'Reflexes
+Hitting power
+Endurance
+Pain tolerance'
+WHERE nom = 'Pelote basque à main nue';
+
+UPDATE sport SET
+    nom_en = 'Slackline / Highline',
+    accroche_en = 'Walking on a tensioned strap, sometimes above the void.',
+    origine_en = 'United States, late 1970s (Yosemite climbers)',
+    joueurs_en = 'Individual',
+    terrain_en = 'A strap stretched between two points (trees, cliffs)',
+    contact_en = 'No',
+    description_en = 'Slacklining means walking in balance on a flat, flexible strap stretched between two points. Unlike a tightrope walker''s wire, the strap moves and bounces under your feet.
+
+Highlining is its extreme version: the strap is set up high, between two cliffs or two buildings. The walker is then attached to the strap with a leash for safety.',
+    regles_en = 'In free practice, there is no official rule: you move forward, hold on, and try again.
+On a highline, you are always connected to the strap with a harness and a leash.
+In competitions (trickline), tricks are scored by a jury.
+Trees used as anchors are always protected.',
+    materiel_en = 'A strap
+A tensioning system
+Tree protectors
+A harness and a leash (highline)',
+    qualites_en = 'Balance
+Focus
+Core strength
+Controlling fear'
+WHERE nom = 'Slackline / Highline';
+
+UPDATE sport SET
+    nom_en = 'Parkour',
+    accroche_en = 'The city becomes a playground: run, jump, climb.',
+    origine_en = 'France (Lisses and Évry), late 1980s, with David Belle and the Yamakasi',
+    joueurs_en = 'Individual or in a group',
+    terrain_en = 'The city: walls, railings, rooftops, stairs',
+    contact_en = 'No',
+    description_en = 'Parkour means moving from one point to another as efficiently as possible, getting past the obstacles on the way: jumps, climbs, rolls, wall passes.
+
+Born in the Paris suburbs, it became famous worldwide thanks to films and videos. It is as much a sport as a different way of looking at your surroundings.',
+    regles_en = 'No referee in free practice: everyone progresses at their own pace.
+Safety comes first: you progress step by step.
+You respect the places and the people around you.
+There are speed and style competitions, scored by judges.',
+    materiel_en = 'Light shoes with good grip
+Flexible clothing',
+    qualites_en = 'Strength
+Agility
+Coordination
+Self-confidence'
+WHERE nom = 'Parkour';
+
+UPDATE sport SET
+    nom_en = 'Boat pétanque',
+    accroche_en = 'Pétanque, but on a playing field that floats and moves.',
+    origine_en = 'Paris, cruises on the Seine (concept launched in 2018)',
+    joueurs_en = 'Teams of 1 to 3, like pétanque',
+    terrain_en = 'The roof of a sailing boat',
+    contact_en = 'No',
+    description_en = 'The classic pétanque rules are used, but the playing area is set up on the roof of a moving boat. The movement of the water and the turns make every throw unpredictable.
+
+It is mostly a festive activity, but it requires real skill: you have to adapt your throw to the rolling of the boat.',
+    regles_en = 'The jack is thrown first, then each team tries to place its balls as close as possible to it.
+At the end of each round, the closest team scores one point per ball closer than the opponent''s best ball.
+You always throw from the circle, with your feet on the ground.
+The first team to reach 13 points wins.',
+    materiel_en = 'Boules and a jack
+A throwing circle
+A boat',
+    qualites_en = 'Precision
+Focus
+Balance
+Team spirit'
+WHERE nom = 'Pétanque en bateau';
+
+UPDATE sport SET
+    nom_en = 'Extreme ironing',
+    accroche_en = 'Ironing your clothes on top of a mountain… or underwater.',
+    origine_en = 'United Kingdom (Leicester), 1997, by Phil Shaw',
+    joueurs_en = 'Individual or in teams',
+    terrain_en = 'Anywhere, the stranger the better',
+    contact_en = 'No',
+    description_en = 'Extreme ironing mixes an extreme sport (climbing, diving, skiing…) with a household chore: ironing clothes in an unlikely place.
+
+The concept started as a joke, but it quickly spread around the world. Participants compete in imagination to find the craziest places to set up their ironing board.',
+    regles_en = 'You bring a real ironing board, an iron and some laundry.
+The laundry must actually be ironed on the spot.
+A photo is used as proof of the feat.
+The safety rules of the sport being practised always come first.',
+    materiel_en = 'An ironing board
+An iron
+Some laundry
+The equipment of the sport being practised',
+    qualites_en = 'Endurance
+Creativity
+Composure
+Sense of humour'
+WHERE nom = 'Extreme ironing';
+
+UPDATE sport SET
+    nom_en = 'Underwater rugby',
+    accroche_en = 'A rugby match in three dimensions, at the bottom of the pool.',
+    origine_en = 'Germany (Cologne), 1961',
+    joueurs_en = '6 per team in the water, plus substitutes',
+    terrain_en = 'A pool 3.5 to 5 m deep, with a basket at the bottom on each side',
+    contact_en = 'Yes',
+    description_en = 'Underwater rugby is played entirely underwater, while holding your breath. The ball is filled with salt water: it sinks instead of floating, which allows play at the bottom of the pool.
+
+Since you can attack from above, below or the sides, it is one of the few sports truly played in three dimensions. It should not be confused with underwater hockey, which is played with a stick and a puck.',
+    regles_en = 'You score by placing the ball in the opposing basket, at the bottom of the pool.
+The ball must never leave the water.
+You can only tackle the player holding the ball.
+Players regularly go up to breathe and are substituted during the match.',
+    materiel_en = 'Fins, mask and snorkel
+A cap with ear protectors
+A ball filled with salt water
+Two baskets',
+    qualites_en = 'Breath-holding
+Endurance
+Game vision
+Communicating without speaking'
+WHERE nom = 'Rugby subaquatique';
+
+UPDATE sport SET
+    nom_en = 'Bed racing',
+    accroche_en = 'Pushing a bed on wheels, with a passenger lying on it.',
+    origine_en = 'United Kingdom (Knaresborough, since 1966) and village fairs',
+    joueurs_en = 'A team of pushers and one passenger',
+    terrain_en = 'The streets of the town, sometimes with a river crossing',
+    contact_en = 'No',
+    description_en = 'Each team builds or decorates a bed mounted on wheels. One team member lies on it while the others push it as fast as possible through the town.
+
+The race mixes real competition and a big party: teams are often in costume, and the crowd comes as much to laugh as to see who wins.',
+    regles_en = 'The passenger must stay on the bed for the whole race.
+The whole bed must cross the finish line, with its passenger.
+The bed must not have an engine: only the pushers'' strength counts.
+A prize often rewards the best costume.',
+    materiel_en = 'A bed on wheels
+Helmets
+Costumes',
+    qualites_en = 'Speed
+Team coordination
+Endurance
+Creativity'
+WHERE nom = 'Course de lits';
+
+UPDATE sport SET
+    nom_en = 'Cheese rolling',
+    accroche_en = 'Racing down a very steep hill to catch a wheel of cheese.',
+    origine_en = 'England, Cooper''s Hill (Gloucestershire), an old tradition',
+    joueurs_en = 'Several dozen runners per race',
+    terrain_en = 'An extremely steep hill',
+    contact_en = 'No, but falls are frequent',
+    description_en = 'A wheel of cheese (a Double Gloucester weighing a few kilos) is released from the top of the hill. A second later, the runners chase after it.
+
+The slope is so steep that almost nobody stays on their feet: you run, fall and roll. The cheese is too fast to be caught, so the first runner to reach the bottom wins.',
+    regles_en = 'The start is given right after the cheese is released.
+The first to cross the line at the bottom of the hill wins.
+The winner takes the wheel of cheese home.
+You do not have to stay on your feet.',
+    materiel_en = 'A wheel of Double Gloucester
+A hill
+First-aid volunteers',
+    qualites_en = 'Courage
+Speed
+Flexibility
+Resistance to impacts'
+WHERE nom = 'Course de fromages (Cheese rolling)';
+
+UPDATE sport SET
+    nom_en = 'Toilet bowl racing',
+    accroche_en = 'Soapbox cars built around a real toilet bowl.',
+    origine_en = 'United States, neighbourhood festivals (e.g. Hampdenfest in Baltimore)',
+    joueurs_en = 'One driver per vehicle',
+    terrain_en = 'A sloping street',
+    contact_en = 'No',
+    description_en = 'Participants build a small vehicle without an engine whose seat is… a toilet bowl. They then race down a sloping street, powered only by gravity.
+
+As in soapbox racing, you need a well-built vehicle and a driver who knows how to take corners. The decoration also matters to the crowd.',
+    regles_en = 'No engine is allowed: only the slope moves the vehicle.
+The vehicle must include a real toilet bowl.
+Races are run in heats, the fastest wins.
+A helmet is mandatory.',
+    materiel_en = 'A toilet bowl
+A wheeled chassis with brakes
+A helmet',
+    qualites_en = 'Creativity
+DIY skills
+Driving
+Sense of humour'
+WHERE nom = 'Course de cuvettes de WC';
+
+UPDATE sport SET
+    nom_en = 'Timbersports',
+    accroche_en = 'Axes and saws against the clock: the lumberjacks'' sport.',
+    origine_en = 'Lumberjack competitions in Australia, New Zealand and North America; STIHL TIMBERSPORTS series since 1985',
+    joueurs_en = 'Individual or team relay',
+    terrain_en = 'A stage with logs',
+    contact_en = 'No',
+    description_en = 'Athletes must cut through logs as fast as possible, with an axe or a saw. Each event often lasts less than a minute.
+
+The sport comes from the work of lumberjacks, who compared their speed. Today it has world championships, broadcast on television.',
+    regles_en = 'The series includes six disciplines, with axe, saw and chainsaw.
+Each event is timed: the fastest wins.
+The cut must stay between the marks drawn on the wood, otherwise there is a penalty.
+Protective gear is mandatory.',
+    materiel_en = 'Competition axes
+Saws and chainsaws
+Logs
+Protective gear',
+    qualites_en = 'Strength
+Precision
+Explosive power
+Tool control'
+WHERE nom = 'Course de bûcherons (Timbersports)';
+
+UPDATE sport SET
+    nom_en = 'Dragon boat racing',
+    accroche_en = 'Twenty paddlers, a drum and a dragon-shaped boat.',
+    origine_en = 'China, more than 2000 years ago (Dragon Boat Festival)',
+    joueurs_en = '20 paddlers, a drummer and a steerer',
+    terrain_en = 'A stretch of water, races often over 200 or 500 m',
+    contact_en = 'No',
+    description_en = 'Dragon boat races are held on long boats decorated with a dragon''s head and tail. The paddlers sit in pairs and must paddle exactly at the same time.
+
+At the front, a drummer sets the pace; at the back, a steerer guides the boat. It is the ultimate team sport: a single paddler out of sync slows down the whole boat.',
+    regles_en = 'The start is given with the boats stationary, on a line.
+Each boat stays in its lane.
+The finish is taken when the bow of the boat crosses the line.
+All team members must finish the race on board.',
+    materiel_en = 'A dragon boat
+Paddles
+A drum
+Life jackets',
+    qualites_en = 'Synchronisation
+Power
+Endurance
+Team spirit'
+WHERE nom = 'Course de dragon boat';
+
+UPDATE sport SET
+    nom_en = 'Ultimate frisbee',
+    accroche_en = 'A team sport with a disc, and no referee.',
+    origine_en = 'United States, 1968 (Maplewood high school, New Jersey)',
+    joueurs_en = '7 against 7',
+    terrain_en = 'About 100 × 37 m, with an end zone on each side',
+    contact_en = 'No',
+    description_en = 'Ultimate mixes elements of American football, basketball and netball, but with a disc. To score, you have to catch the disc in the opposing end zone.
+
+Its special feature: there is no referee, even in competition. Players settle fouls themselves thanks to the “spirit of the game”, a rule of respect and fair play.',
+    regles_en = 'You cannot run with the disc: you must stop and pass.
+The thrower has 10 seconds to throw.
+If the disc is dropped or intercepted, the other team takes possession.
+Players referee themselves.',
+    materiel_en = 'A 175 g disc
+Cones to mark the field',
+    qualites_en = 'Speed
+Precision
+Reading the game
+Fair play'
+WHERE nom = 'Ultimate frisbee';
+
+UPDATE sport SET
+    nom_en = 'Bossaball',
+    accroche_en = 'Volleyball on a trampoline, with your feet, to music.',
+    origine_en = 'Spain, 2005, invented by Belgian Filip Eyckmans',
+    joueurs_en = '4 or 5 per team',
+    terrain_en = 'An inflatable court with a trampoline on each side of the net',
+    contact_en = 'No',
+    description_en = 'Bossaball mixes volleyball, football, gymnastics and capoeira. The court is fully inflatable, and a trampoline in the middle of each side allows spectacular jumps.
+
+You can play the ball with your hands as in volleyball, but also with your feet and head. Matches are often played to music, which creates a party atmosphere.',
+    regles_en = 'The ball must go over the net and land in the opposing half.
+You can touch the ball with your whole body.
+A ball that lands on the opposing trampoline scores more points.
+The number of touches per team is limited.',
+    materiel_en = 'An inflatable court with trampolines
+A ball
+A net',
+    qualites_en = 'Jumping power
+Acrobatics
+Coordination
+Teamwork'
+WHERE nom = 'Bossaball';
+
+UPDATE sport SET
+    nom_en = 'Sepak takraw',
+    accroche_en = 'Volleyball played with the feet and overhead kicks.',
+    origine_en = 'Southeast Asia (Malaysia, Thailand)',
+    joueurs_en = '3 against 3',
+    terrain_en = 'The size of a badminton court, with a net about 1.5 m high',
+    contact_en = 'No',
+    description_en = 'Sepak takraw looks like volleyball, but you are not allowed to use your hands. Players hit a small woven ball with their feet, knees, chest and head.
+
+To spike, players jump and kick the ball over their head with their foot, in an acrobatic bicycle kick. It is one of the most spectacular sports in Asia.',
+    regles_en = 'Touching the ball with hands and arms is forbidden.
+Each team has a maximum of 3 touches to return the ball.
+The serve is done with the foot, from a circle.
+Sets are played to 21 points.',
+    materiel_en = 'A rattan or woven plastic ball
+A net',
+    qualites_en = 'Flexibility
+Acrobatics
+Jumping power
+Foot precision'
+WHERE nom = 'Sepak takraw';
+
+UPDATE sport SET
+    nom_en = 'Kin-Ball',
+    accroche_en = 'Three teams and a giant ball 1.22 m in diameter.',
+    origine_en = 'Quebec (Canada), 1986, by Mario Demers',
+    joueurs_en = '3 teams of 4',
+    terrain_en = 'A gym',
+    contact_en = 'No',
+    description_en = 'Kin-Ball is played with a giant but very light ball, and above all with three teams at the same time, which makes it unique.
+
+The team with the ball hits it and calls another team, which must catch it before it touches the ground. Everyone takes part: it is a sport designed around cooperation.',
+    regles_en = 'Before hitting, the team calls “Omnikin” followed by the colour of an opposing team.
+The called team must catch the ball before it touches the ground.
+If it fails, the other two teams score a point.
+All players of the hitting team must touch the ball.',
+    materiel_en = 'A 1.22 m ball
+Bibs in three colours',
+    qualites_en = 'Cooperation
+Reactivity
+Coordination
+Communication'
+WHERE nom = 'Kin-Ball';
+
+UPDATE sport SET
+    nom_en = 'Jorkyball',
+    accroche_en = 'Two-on-two football, inside a glass cage.',
+    origine_en = 'France, late 1980s',
+    joueurs_en = '2 against 2',
+    terrain_en = 'A cage of about 10 × 5 m, surrounded by glass and nets',
+    contact_en = 'Limited',
+    description_en = 'Jorkyball is a small-sided football game, played two against two in a small enclosed cage. The ball bounces off the walls and never leaves the court.
+
+The game is very fast: you need reflexes, good ball skills and perfect understanding with your teammate.',
+    regles_en = 'Each team has two players, with no dedicated goalkeeper.
+Bounces off the walls are allowed and are part of the game.
+You score by sending the ball into the small opposing goal.
+Matches are played in several short sets.',
+    materiel_en = 'A football
+A jorkyball cage
+Indoor shoes',
+    qualites_en = 'Technique
+Reflexes
+Teamwork in pairs
+Endurance'
+WHERE nom = 'Jorkyball';
+

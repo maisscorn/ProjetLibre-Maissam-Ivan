@@ -21,12 +21,12 @@ $translations = [
         'accueil_bouton' => 'Découvrir',
         'accueil_categories' => 'Nos catégories',
 
-        // Page d'un sport
-        'sport_categorie' => 'Catégorie',
-        'sport_origine' => 'Origine',
-        'sport_joueurs' => 'Joueurs',
-        'sport_terrain' => 'Terrain',
-        'sport_contact' => 'Contact',
+        // Page d'un sport (le « : » est dans le texte, car l'anglais n'a pas d'espace avant)
+        'sport_categorie' => 'Catégorie :',
+        'sport_origine' => 'Origine :',
+        'sport_joueurs' => 'Joueurs :',
+        'sport_terrain' => 'Terrain :',
+        'sport_contact' => 'Contact :',
         'sport_description' => 'En quoi ça consiste',
         'sport_regles' => 'Les règles de base',
         'sport_materiel' => 'Matériel',
@@ -59,6 +59,72 @@ $translations = [
         'erreur_mdp' => 'Le mot de passe doit contenir au moins 8 caractères.',
         'erreur_email_pris' => 'Un compte existe déjà avec cette adresse e-mail.',
         'erreur_serveur' => 'Une erreur est survenue, réessaie plus tard.',
+
+        // Navigation (utilisateur connecté)
+        'nav_favoris' => 'Mes favoris',
+        'nav_ajouter' => 'Ajouter un sport',
+        'nav_deconnexion' => 'Se déconnecter',
+
+        // Accueil (utilisateur connecté)
+        'bienvenue_titre' => 'Bienvenue',
+        'bienvenue_texte' => "Ici, tu as accès à toutes nos offres exclusives. Tu peux ajouter des sports à tes favoris pour les retrouver plus facilement, et partager les sports niches que tu veux faire connaître au monde.",
+
+        // Connexion
+        'connexion_titre' => 'Connexion',
+        'connexion_intro' => 'Content·e de te revoir ! Connecte-toi pour retrouver tes favoris et ajouter des sports.',
+        'connexion_bouton' => 'Se connecter',
+        'connexion_pas_compte' => 'Pas encore de compte ?',
+        'connexion_inscrire' => "S'inscrire",
+        'connexion_erreur' => 'E-mail ou mot de passe incorrect.',
+
+        // Déconnexion
+        'deconnexion_titre' => 'Se déconnecter',
+        'deconnexion_texte' => "Merci d'avoir visité notre site, à la prochaine !",
+        'deconnexion_question' => 'Es-tu sûr·e de vouloir te déconnecter ?',
+        'deconnexion_bouton' => 'Se déconnecter',
+        'annuler' => 'Annuler',
+
+        // Favoris
+        'favoris_titre' => 'Liste des favoris',
+        'favoris_vide' => "Tu n'as encore aucun sport en favori.",
+        'favoris_decouvrir' => 'Découvrir les sports',
+        'favoris_voir' => 'Voir la fiche',
+        'favoris_ajouter' => '☆ Ajouter aux favoris',
+        'favoris_retirer' => '★ Retirer des favoris',
+        'favoris_retirer_court' => 'Retirer',
+
+        // Création / modification d'un sport
+        'creer_titre' => 'Ajout de sport',
+        'creer_titre_admin' => 'Ajout de sport admin',
+        'modifier_titre' => 'Modifier un sport',
+        'creer_intro' => 'Ajoute toutes les informations que tu veux sur le sport niche que tu veux partager sur notre site.',
+        'creer_nom' => 'Titre',
+        'creer_accroche' => "Phrase d'accroche",
+        'creer_image' => 'Ajouter une image (JPG, PNG ou WebP, 2 Mo max.)',
+        'creer_aide_liste' => 'Un élément par ligne',
+        'creer_categorie' => 'Catégorie',
+        'creer_choisir' => '— Choisir —',
+        'creer_valider' => 'Valider',
+        'creer_modifier' => 'Modifier',
+        'creer_supprimer' => 'Supprimer',
+        'creer_succes' => 'Le sport a bien été enregistré.',
+        'creer_supprime' => 'Le sport a bien été supprimé.',
+        'creer_confirmer_suppression' => 'Supprimer définitivement ce sport ? Cette action est irréversible.',
+        'creer_oui_supprimer' => 'Oui, supprimer',
+        'sport_modifier_lien' => 'Modifier ce sport',
+        'sport_auteur' => 'Par',
+        'sport_auteur_equipe' => "l'équipe Sports niches",
+
+        // Erreurs du formulaire de sport
+        'erreur_sport_nom' => 'Le titre est obligatoire (100 caractères maximum).',
+        'erreur_sport_nom_pris' => 'Un sport porte déjà ce nom.',
+        'erreur_sport_court' => 'Les champs accroche, origine, joueurs, terrain et contact font 255 caractères maximum.',
+        'erreur_sport_description' => 'La description est obligatoire.',
+        'erreur_sport_regles' => 'Les règles sont obligatoires.',
+        'erreur_sport_categorie' => 'Choisis une catégorie valide.',
+        'erreur_image' => "L'image doit être un fichier JPG, PNG ou WebP de 2 Mo maximum.",
+        'erreur_csrf' => 'Le formulaire a expiré, réessaie.',
+        'erreur_acces' => "Tu n'as pas accès à cette page.",
     ],
 
     'en' => [
@@ -78,11 +144,11 @@ $translations = [
         'accueil_categories' => 'Our categories',
 
         // Page d'un sport
-        'sport_categorie' => 'Category',
-        'sport_origine' => 'Origin',
-        'sport_joueurs' => 'Players',
-        'sport_terrain' => 'Field',
-        'sport_contact' => 'Contact',
+        'sport_categorie' => 'Category:',
+        'sport_origine' => 'Origin:',
+        'sport_joueurs' => 'Players:',
+        'sport_terrain' => 'Field:',
+        'sport_contact' => 'Contact:',
         'sport_description' => 'What is it about',
         'sport_regles' => 'Basic rules',
         'sport_materiel' => 'Equipment',
@@ -115,5 +181,71 @@ $translations = [
         'erreur_mdp' => 'The password must be at least 8 characters long.',
         'erreur_email_pris' => 'An account already exists with this email address.',
         'erreur_serveur' => 'Something went wrong, please try again later.',
+
+        // Navigation (logged-in user)
+        'nav_favoris' => 'My favourites',
+        'nav_ajouter' => 'Add a sport',
+        'nav_deconnexion' => 'Log out',
+
+        // Home (logged-in user)
+        'bienvenue_titre' => 'Welcome',
+        'bienvenue_texte' => 'Here you have access to all our exclusive features. You can add sports to your favourites to find them more easily, and share the niche sports you want the world to know about.',
+
+        // Login
+        'connexion_titre' => 'Log in',
+        'connexion_intro' => 'Good to see you again! Log in to find your favourites and add sports.',
+        'connexion_bouton' => 'Log in',
+        'connexion_pas_compte' => "Don't have an account yet?",
+        'connexion_inscrire' => 'Sign up',
+        'connexion_erreur' => 'Incorrect email or password.',
+
+        // Logout
+        'deconnexion_titre' => 'Log out',
+        'deconnexion_texte' => 'Thanks for visiting our website, see you soon!',
+        'deconnexion_question' => 'Are you sure you want to log out?',
+        'deconnexion_bouton' => 'Log out',
+        'annuler' => 'Cancel',
+
+        // Favourites
+        'favoris_titre' => 'Favourites list',
+        'favoris_vide' => "You don't have any favourite sports yet.",
+        'favoris_decouvrir' => 'Discover the sports',
+        'favoris_voir' => 'See the page',
+        'favoris_ajouter' => '☆ Add to favourites',
+        'favoris_retirer' => '★ Remove from favourites',
+        'favoris_retirer_court' => 'Remove',
+
+        // Create / edit a sport
+        'creer_titre' => 'Add a sport',
+        'creer_titre_admin' => 'Add a sport (admin)',
+        'modifier_titre' => 'Edit a sport',
+        'creer_intro' => 'Add all the information you want about the niche sport you want to share on our website.',
+        'creer_nom' => 'Title',
+        'creer_accroche' => 'Tagline',
+        'creer_image' => 'Add an image (JPG, PNG or WebP, 2 MB max.)',
+        'creer_aide_liste' => 'One item per line',
+        'creer_categorie' => 'Category',
+        'creer_choisir' => '— Choose —',
+        'creer_valider' => 'Save',
+        'creer_modifier' => 'Edit',
+        'creer_supprimer' => 'Delete',
+        'creer_succes' => 'The sport has been saved.',
+        'creer_supprime' => 'The sport has been deleted.',
+        'creer_confirmer_suppression' => 'Permanently delete this sport? This cannot be undone.',
+        'creer_oui_supprimer' => 'Yes, delete',
+        'sport_modifier_lien' => 'Edit this sport',
+        'sport_auteur' => 'By',
+        'sport_auteur_equipe' => 'the Niche sports team',
+
+        // Sport form errors
+        'erreur_sport_nom' => 'The title is required (100 characters maximum).',
+        'erreur_sport_nom_pris' => 'A sport with this name already exists.',
+        'erreur_sport_court' => 'The tagline, origin, players, field and contact fields are 255 characters maximum.',
+        'erreur_sport_description' => 'The description is required.',
+        'erreur_sport_regles' => 'The rules are required.',
+        'erreur_sport_categorie' => 'Choose a valid category.',
+        'erreur_image' => 'The image must be a JPG, PNG or WebP file of 2 MB maximum.',
+        'erreur_csrf' => 'The form has expired, please try again.',
+        'erreur_acces' => "You don't have access to this page.",
     ],
 ];

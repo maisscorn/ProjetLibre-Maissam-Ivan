@@ -2,21 +2,13 @@
 
 class CategoriesManager {
     private $database;
-    private string $langue;
+    private string $langue; // langue d'affichage ('fr' ou 'en')
 
-    // On donne la langue choisie au manager (par défaut : français)
+    // La langue est donnée par la page (variable $language de langue.php).
+    // 'fr' par défaut, pour que new CategoriesManager() fonctionne toujours.
     public function __construct(string $langue = 'fr') {
         $this->database = new Database();
         $this->langue = $langue;
-    }
-
-    // Renvoie le texte d'un champ dans la langue choisie.
-    // Si la traduction anglaise n'existe pas, on garde le français.
-    private function traduire(array $data, string $champ): ?string {
-        if ($this->langue === 'en' && !empty($data[$champ . '_en'])) {
-            return $data[$champ . '_en'];
-        }
-        return $data[$champ];
     }
 
     public function getCategories(): array {
@@ -32,12 +24,7 @@ class CategoriesManager {
 
         // Transformation des tableaux associatifs en objets Categorie
         $categories = array_map(function ($categorieData) {
-            return new Categorie(
-                $categorieData['id_categorie'],
-                $this->traduire($categorieData, 'nom'),
-                $this->traduire($categorieData, 'description'),
-                $categorieData['image']
-            );
+            return $this->creerCategorie($categorieData);
         }, $categories);
 
         return $categories;
@@ -64,6 +51,24 @@ class CategoriesManager {
             return null;
         }
 
+        return $this->creerCategorie($categorieData);
+    }
+
+    // Choisit la bonne colonne selon la langue.
+    // Ex. : en anglais, pour le champ 'nom', on prend la colonne 'nom_en'.
+    // Si la traduction est vide (NULL), on garde le français.
+    private function traduire(array $data, string $champ): ?string {
+        $colonneTraduite = $champ . '_' . $this->langue; // ex. 'nom_en'
+
+        if ($this->langue !== 'fr' && !empty($data[$colonneTraduite])) {
+            return $data[$colonneTraduite];
+        }
+
+        return $data[$champ];
+    }
+
+    // Transforme un tableau associatif (une ligne de la base) en objet Categorie
+    private function creerCategorie(array $categorieData): Categorie {
         return new Categorie(
             $categorieData['id_categorie'],
             $this->traduire($categorieData, 'nom'),

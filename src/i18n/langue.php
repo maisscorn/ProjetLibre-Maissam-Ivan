@@ -1,6 +1,6 @@
 <?php
-// À inclure en haut de chaque page
-// Détermine la langue à afficher grâce au cookie 'language' vue ne cours (le 7)
+// À inclure en haut de chaque page (après l'autoloader).
+// Détermine la langue à afficher grâce au cookie 'language' (méthode du cours 07).
 
 require_once __DIR__ . '/translations.php';
 

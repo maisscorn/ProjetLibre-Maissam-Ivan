@@ -8,13 +8,21 @@ $pageActuelle = basename($_SERVER['REQUEST_URI']);
     <ul>
         <li><a href="index.php"><?= htmlspecialchars($t['nav_accueil']) ?></a></li>
         <li><a href="index.php#categories"><?= htmlspecialchars($t['nav_sports']) ?></a></li>
-        <li><a href="index.php#inscription"><?= htmlspecialchars($t['nav_inscription']) ?></a></li>
+
+        <?php if ($estConnecte) { ?>
+            <!-- Liens réservés aux utilisateurs connectés ($estConnecte vient de session.php) -->
+            <li><a href="favoris.php"><?= htmlspecialchars($t['nav_favoris']) ?></a></li>
+            <li><a href="creer-sport.php"><?= htmlspecialchars($t['nav_ajouter']) ?></a></li>
+            <li><a href="deconnexion.php"><?= htmlspecialchars($t['nav_deconnexion']) ?></a></li>
+        <?php } else { ?>
+            <li><a href="index.php#inscription"><?= htmlspecialchars($t['nav_inscription']) ?></a></li>
+        <?php } ?>
+
         <li>
             <!-- Choix de la langue : un petit formulaire avec un bouton par langue -->
             <form class="choix-langue" method="post" action="changer-langue.php">
                 <input type="hidden" name="retour" value="<?= htmlspecialchars($pageActuelle) ?>">
-                <?php // Un bouton par langue ; la langue active a la classe "actif" (mise en avant en CSS) 
-                ?>
+                <?php // Un bouton par langue ; la langue active a la classe "actif" (mise en avant en CSS) ?>
                 <?php foreach (array_keys($translations) as $code) { ?>
                     <button type="submit" name="language" value="<?= htmlspecialchars($code) ?>"
                         class="<?= $code === $language ? 'actif' : '' ?>"
