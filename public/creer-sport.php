@@ -40,8 +40,16 @@ if ($idModifie > 0) {
 
 // Valeurs affichées dans les champs (vides pour une création)
 $valeurs = [
-    'nom' => '', 'accroche' => '', 'origine' => '', 'joueurs' => '', 'terrain' => '',
-    'contact' => '', 'description' => '', 'regles' => '', 'materiel' => '', 'qualites' => '',
+    'nom' => '',
+    'accroche' => '',
+    'origine' => '',
+    'joueurs' => '',
+    'terrain' => '',
+    'contact' => '',
+    'description' => '',
+    'regles' => '',
+    'materiel' => '',
+    'qualites' => '',
     'id_categorie' => 0,
 ];
 
@@ -259,7 +267,7 @@ $imagesExistantes = $sportModifie !== null ? $sportsManager->getImagesDuSport($s
 
     <main class="contenu page-sport form-sport">
         <h1><?= htmlspecialchars($titre) ?></h1>
-        <p><?= htmlspecialchars($t['creer_intro']) ?></p>
+        <p><?= htmlspecialchars($sportModifie !== null ? $t['modifier_intro'] : $t['creer_intro']) ?></p>
 
         <!-- Erreurs (htmlspecialchars par sécurité) -->
         <?php foreach ($erreurs as $erreur) { ?>
