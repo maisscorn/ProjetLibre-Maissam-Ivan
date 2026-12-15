@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + $estAdmin + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
+require_once __DIR__ . '/../src/utils/mail.php'; // envoi d'e-mails (PHPMailer)
 
 // Cette page ne sert qu'à traiter le formulaire (envoyé en POST).
 // Si on y arrive autrement (en tapant l'adresse), on renvoie vers le formulaire.
@@ -66,6 +67,22 @@ if (count($erreurs) === 0) {
 
         $utilisateur = new Utilisateur(null, $nom, $prenom, $dateNaissance, $email, $motDePasseHache);
         $utilisateursManager->addUtilisateur($utilisateur);
+
+        // E-mail de bienvenue
+        // htmlspecialchars : le prénom va dans du HTML, on se protège des injections
+        $prenomHtml = htmlspecialchars($prenom);
+        $emailHtml = htmlspecialchars($email);
+        $sujet = $t['mail_bienvenue_sujet'];
+        $html = '<h1>' . sprintf($t['mail_bienvenue_titre'], $prenomHtml) . '</h1>'
+            . '<p>' . sprintf($t['mail_bienvenue_compte'], "<b>$emailHtml</b>") . '</p>'
+            . '<p>' . $t['mail_bienvenue_suite'] . '</p>';
+        $texte = sprintf($t['mail_bienvenue_titre'], $prenom) . ' '
+            . sprintf($t['mail_bienvenue_compte'], $email) . ' '
+            . $t['mail_bienvenue_suite'];
+
+        // Si l'e-mail ne part pas, l'inscription reste quand même valide
+        envoyerEmail($email, "$prenom $nom", $sujet, $html, $texte);
+
 
         // Succès : on redirige vers l'accueil avec un message.
         // La redirection évite que le formulaire soit renvoyé si on rafraîchit la page.
