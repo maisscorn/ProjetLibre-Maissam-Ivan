@@ -15,3 +15,5 @@ Thumbs.db
 
 #Configuration Locale (contient des mots de passes)
 config/database.ini
+
+config/mail.ini
