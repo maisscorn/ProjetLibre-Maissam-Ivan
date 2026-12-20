@@ -11,6 +11,10 @@ const MAIL_CONFIGURATION_FILE = __DIR__ . '/../../config/mail.ini';
  * Envoie un e-mail. Retourne true si l'envoi a réussi, false sinon.
  */
 function envoyerEmail(string $destinataire, string $nomDestinataire, string $sujet, string $html, string $texte): bool {
+        if (!file_exists(MAIL_CONFIGURATION_FILE)) {
+        error_log("Fichier manquant : " . MAIL_CONFIGURATION_FILE);
+        return false;
+    }
     // 1. Lire la configuration (mail.ini)
     $config = parse_ini_file(MAIL_CONFIGURATION_FILE, true);
     if (!$config) {
