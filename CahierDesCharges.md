@@ -9,7 +9,7 @@ Titre : **Découverte de Nouveaux Sports**
 
 **Découverte de Nouveaux Sports** est un site web permettant aux visiteurs
 d'explorer des disciplines sportives peu connues du grand public, comme le
-**tchoukball**. L'objectif est de faire découvrir ces pratiques originales à
+**Quidditch**. L'objectif est de faire découvrir ces pratiques originales à
 travers des fiches détaillées, présentant leurs règles, leur histoire et leurs
 spécificités.
 

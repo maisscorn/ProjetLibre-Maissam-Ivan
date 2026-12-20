@@ -16,14 +16,15 @@ if (isset($_GET['id'])) {
 
 // Validation : un id doit être un nombre positif
 if ($id <= 0) {
+    http_response_code(400); // 400 Bad Request : l'id n'est pas valide
     echo htmlspecialchars($t['sport_id_invalide']);
     exit();
 }
 
 $sport = $sportsManager->getSport($id);
 
-// Si le sport n'existe pas, on affiche un message et on arrête
 if ($sport === null) {
+    http_response_code(404); // 404 Not Found : aucun sport avec cet id
     echo htmlspecialchars($t['sport_introuvable']);
     exit();
 }
