@@ -1,5 +1,7 @@
 <?php
 
+namespace SportsNiches;
+
 class UtilisateursManager extends Manager {
 
     public function addUtilisateur(Utilisateur $utilisateur): int {
@@ -96,7 +98,7 @@ class UtilisateursManager extends Manager {
     public function changerRole(int $id, string $role): bool {
         // On n'accepte que les deux rôles connus
         if ($role !== Utilisateur::ROLE_UTILISATEUR && $role !== Utilisateur::ROLE_ADMIN) {
-            throw new InvalidArgumentException("Le rôle doit être 'utilisateur' ou 'admin'.");
+            throw new \InvalidArgumentException("Le rôle doit être 'utilisateur' ou 'admin'.");
         }
 
         // Définition de la requête SQL pour modifier le rôle

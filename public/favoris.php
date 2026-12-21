@@ -2,6 +2,8 @@
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes traduits ($t)
+use SportsNiches\CategoriesManager;
+use SportsNiches\SportsManager;
 
 // Autorisation : page réservée aux utilisateurs connectés (cours 08)
 if (!$estConnecte) {

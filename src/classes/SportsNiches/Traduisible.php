@@ -1,4 +1,7 @@
 <?php
+
+namespace SportsNiches;
+
 trait Traduisible {
 
     // Choisit la bonne colonne selon la langue.

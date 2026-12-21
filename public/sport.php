@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + $estAdmin + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
+use SportsNiches\CategoriesManager;
+use SportsNiches\FavorisManager;
+use SportsNiches\SportsManager;
 
 $sportsManager = new SportsManager($language);
 $categoriesManager = new CategoriesManager($language);

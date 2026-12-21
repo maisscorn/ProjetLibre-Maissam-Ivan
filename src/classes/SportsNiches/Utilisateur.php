@@ -1,5 +1,7 @@
 <?php
 
+namespace SportsNiches;
+
 class Utilisateur {
     // Rôles possibles (identiques à l'ENUM de la base de données)
     const ROLE_UTILISATEUR = 'utilisateur';
@@ -17,15 +19,15 @@ class Utilisateur {
     // Constructeur pour initialiser l'objet (avec validation des données)
     public function __construct(?int $id, string $nom, string $prenom, string $dateNaissance, string $email, string $motDePasse, string $role = self::ROLE_UTILISATEUR) {
         if (empty(trim($nom)) || empty(trim($prenom))) {
-            throw new InvalidArgumentException("Le nom et le prénom sont obligatoires.");
+            throw new \InvalidArgumentException("Le nom et le prénom sont obligatoires.");
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException("L'adresse e-mail n'est pas valide.");
+            throw new \InvalidArgumentException("L'adresse e-mail n'est pas valide.");
         }
 
         if ($role !== self::ROLE_UTILISATEUR && $role !== self::ROLE_ADMIN) {
-            throw new InvalidArgumentException("Le rôle doit être 'utilisateur' ou 'admin'.");
+            throw new \InvalidArgumentException("Le rôle doit être 'utilisateur' ou 'admin'.");
         }
 
         $this->id = $id;

@@ -1,5 +1,7 @@
 <?php
 
+namespace SportsNiches;
+
 class Categorie {
     // Propriétés privées pour assurer l'encapsulation
     private ?int $id;

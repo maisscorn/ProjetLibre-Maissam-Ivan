@@ -1,4 +1,7 @@
 <?php
+
+namespace SportsNiches;
+
 abstract class Manager {
     protected $database;
 

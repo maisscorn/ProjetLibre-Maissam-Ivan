@@ -1,5 +1,6 @@
 <?php
 
+namespace SportsNiches;
 // Gère la table « suivre » : quels sports un utilisateur a mis en favoris.
 class FavorisManager extends Manager {
     public function estFavori(int $idUtilisateur, int $idSport): bool {

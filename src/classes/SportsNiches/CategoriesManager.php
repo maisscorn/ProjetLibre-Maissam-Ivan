@@ -1,5 +1,7 @@
 <?php
 
+namespace SportsNiches;
+
 class CategoriesManager extends Manager {
     use Traduisible;
     private string $langue; // langue d'affichage ('fr' ou 'en')
