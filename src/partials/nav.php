@@ -13,11 +13,13 @@ $pageActuelle = basename($_SERVER['REQUEST_URI']);
             <!-- Liens réservés aux utilisateurs connectés ($estConnecte vient de session.php) -->
             <li><a href="favoris.php"><?= htmlspecialchars($t['nav_favoris']) ?></a></li>
             <li><a href="creer-sport.php"><?= htmlspecialchars($t['nav_ajouter']) ?></a></li>
-            <li><a href="deconnexion.php"><?= htmlspecialchars($t['nav_deconnexion']) ?></a></li>
             <li><a href="profil.php"><?= htmlspecialchars($t['nav_profil']) ?></a></li>
             <?php if ($estAdmin) { ?>
+                <!-- Lien visible seulement par les administrateurs ($estAdmin vient de session.php) -->
                 <li><a href="admin.php"><?= htmlspecialchars($t['nav_admin']) ?></a></li>
             <?php } ?>
+            <!-- Se déconnecter en dernier -->
+            <li><a href="deconnexion.php"><?= htmlspecialchars($t['nav_deconnexion']) ?></a></li>
         <?php } else { ?>
             <li><a href="index.php#inscription"><?= htmlspecialchars($t['nav_inscription']) ?></a></li>
         <?php } ?>
