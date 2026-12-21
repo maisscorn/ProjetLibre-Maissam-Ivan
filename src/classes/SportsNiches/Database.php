@@ -1,7 +1,10 @@
 <?php
 
+namespace SportsNiches;
+
 class Database {
-    const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../../config/database.ini';
+    // Un ../ de plus qu'avant : le fichier est maintenant dans src/classes/SportsNiches/
+    const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../../../config/database.ini';
 
     private $pdo;
 
@@ -16,10 +19,11 @@ class Database {
         $password = $config['password'];
 
         // Connexion à la base de données
-        $this->pdo = new PDO("mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4", $username, $password);
+        // \PDO : la classe PDO de PHP (espace de noms global), pas SportsNiches\PDO
+        $this->pdo = new \PDO("mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4", $username, $password);
     }
 
-    public function getPdo(): PDO {
+    public function getPdo(): \PDO {
         return $this->pdo;
     }
 }

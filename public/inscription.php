@@ -3,6 +3,8 @@ require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + $estAdmin + CSRF
 require_once __DIR__ . '/../src/i18n/langue.php'; // langue choisie + textes traduits ($t)
 require_once __DIR__ . '/../src/utils/mail.php'; // envoi d'e-mails (PHPMailer)
+use SportsNiches\Utilisateur;
+use SportsNiches\UtilisateursManager;
 
 // Cette page ne sert qu'à traiter le formulaire (envoyé en POST).
 // Si on y arrive autrement (en tapant l'adresse), on renvoie vers le formulaire.

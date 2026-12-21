@@ -1,13 +1,15 @@
 <?php
 
-class SportsManager {
-    private $database;
+namespace SportsNiches;
+
+class SportsManager extends Manager {
+    use Traduisible;
     private string $langue; // langue d'affichage ('fr' ou 'en')
 
     // La langue est donnée par la page (variable $language de langue.php).
     // 'fr' par défaut, pour que new SportsManager() fonctionne toujours.
     public function __construct(string $langue = 'fr') {
-        $this->database = new Database();
+        parent::__construct();
         $this->langue = $langue;
     }
 
@@ -249,20 +251,6 @@ class SportsManager {
 
         // Retourne un tableau de tableaux associatifs ['url' => ..., 'legende' => ...]
         return $stmt->fetchAll();
-    }
-
-    // Choisit la bonne colonne selon la langue.
-    // Ex. : en anglais, pour le champ 'description', on prend 'description_en'.
-    // Si la traduction est vide (NULL), on garde le français
-    // (utile pour les sports ajoutés par les utilisateurs, pas encore traduits).
-    private function traduire(array $data, string $champ): ?string {
-        $colonneTraduite = $champ . '_' . $this->langue; // ex. 'description_en'
-
-        if ($this->langue !== 'fr' && !empty($data[$colonneTraduite])) {
-            return $data[$colonneTraduite];
-        }
-
-        return $data[$champ];
     }
 
     // Transforme un tableau associatif (une ligne de la base) en objet Sport,

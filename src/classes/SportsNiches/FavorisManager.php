@@ -1,13 +1,8 @@
 <?php
 
+namespace SportsNiches;
 // Gère la table « suivre » : quels sports un utilisateur a mis en favoris.
-class FavorisManager {
-    private $database;
-
-    public function __construct() {
-        $this->database = new Database();
-    }
-
+class FavorisManager extends Manager {
     public function estFavori(int $idUtilisateur, int $idSport): bool {
         // Définition de la requête SQL pour savoir si le lien existe déjà
         $sql = "SELECT COUNT(*) FROM suivre WHERE id_utilisateur = :id_utilisateur AND id_sport = :id_sport";

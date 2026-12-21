@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte
 require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes traduits ($t)
+use SportsNiches\UtilisateursManager;
 
 // Déjà connecté : pas besoin de cette page
 if ($estConnecte) {

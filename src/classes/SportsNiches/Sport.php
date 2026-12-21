@@ -1,5 +1,7 @@
 <?php
 
+namespace SportsNiches;
+
 class Sport {
     // Propriétés privées pour assurer l'encapsulation
     private ?int $id;
@@ -19,7 +21,7 @@ class Sport {
     public function __construct(?int $id, string $nom, ?string $accroche, ?string $origine, ?string $joueurs, ?string $terrain, ?string $contact, string $description, string $regles, ?string $materiel, ?string $qualites, int $idCategorie) {
         // Vérification des données
         if (empty($nom)) {
-            throw new InvalidArgumentException("Le nom du sport est requis.");
+            throw new \InvalidArgumentException("Le nom du sport est requis.");
         }
 
         $this->id = $id;

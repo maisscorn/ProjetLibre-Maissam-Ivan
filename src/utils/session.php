@@ -1,4 +1,6 @@
 <?php
+
+use SportsNiches\Utilisateur;
 // À inclure en haut de chaque page (juste après l'autoloader).
 // Démarre la session et prépare quelques variables utiles (méthode du cours 08).
 

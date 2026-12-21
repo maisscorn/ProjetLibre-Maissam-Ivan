@@ -3,6 +3,8 @@
 // Reçoit le formulaire du bouton « Ajouter aux favoris » / « Retirer ».
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + CSRF
+use SportsNiches\FavorisManager;
+use SportsNiches\SportsManager;
 
 // Autorisation : il faut être connecté (cours 08)
 if (!$estConnecte) {
