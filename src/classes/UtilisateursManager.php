@@ -117,4 +117,58 @@ class UtilisateursManager {
         // Exécution de la requête SQL
         return $stmt->execute();
     }
+
+
+    public function getUtilisateur(int $id): ?Utilisateur {
+        // Définition de la requête SQL pour récupérer un utilisateur par son id.
+        $sql = "SELECT * FROM utilisateur WHERE id_utilisateur = :id";
+
+        // Préparation de la requête SQL
+        $stmt = $this->database->getPdo()->prepare($sql);
+
+        // Lien avec le paramètre
+        $stmt->bindValue(':id', $id);
+
+        // Exécution de la requête SQL
+        $stmt->execute();
+
+        // Récupération de l'utilisateur
+        $utilisateurData = $stmt->fetch();
+
+        // Si l'utilisateur n'existe pas, on retourne null
+        if (!$utilisateurData) {
+            return null;
+        }
+
+        return new Utilisateur(
+            $utilisateurData['id_utilisateur'],
+            $utilisateurData['nom'],
+            $utilisateurData['prenom'],
+            $utilisateurData['date_naissance'],
+            $utilisateurData['email'],
+            $utilisateurData['mot_de_passe'],
+            $utilisateurData['role']
+        );
+    }
+
+    public function updateUtilisateur(Utilisateur $utilisateur): bool {
+
+        // Définition de la requête SQL pour modifier le rôle
+        $sql = "UPDATE utilisateur
+SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance, email = :email
+WHERE id_utilisateur = :id";
+
+        // Préparation de la requête SQL
+        $stmt = $this->database->getPdo()->prepare($sql);
+
+        // Lien avec les paramètres
+        $stmt->bindValue(':nom', $utilisateur->getNom());
+        $stmt->bindValue(':prenom', $utilisateur->getPrenom());
+        $stmt->bindValue(':date_naissance', $utilisateur->getDateNaissance());
+        $stmt->bindValue(':email', $utilisateur->getEmail());
+        $stmt->bindValue(':id', $utilisateur->getId());
+
+        // Exécution de la requête SQL
+        return $stmt->execute();
+    }
 }
