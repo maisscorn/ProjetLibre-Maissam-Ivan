@@ -65,6 +65,11 @@ $translations = [
         'nav_ajouter' => 'Ajouter un sport',
         'nav_deconnexion' => 'Se déconnecter',
 
+        'nav_profil' => 'Mon profil',
+        'profil_titre' => 'Mon profil',
+        'profil_bouton' => 'Enregistrer',
+        'profil_succes' => 'Ton profil a bien été modifié.',
+
         // Accueil (utilisateur connecté)
         'bienvenue_titre' => 'Bienvenue',
         'bienvenue_texte' => "Ici, tu as accès à toutes nos offres exclusives. Tu peux ajouter des sports à tes favoris pour les retrouver plus facilement, et partager les sports niches que tu veux faire connaître au monde.",
@@ -163,6 +168,7 @@ $translations = [
         'mail_bienvenue_titre' => 'Bienvenue, %s !',
         'mail_bienvenue_compte' => "Ton compte SportNiche a bien été créé avec l'adresse %s.",
         'mail_bienvenue_suite' => 'Tu peux maintenant te connecter et ajouter tes sports préférés à tes favoris.',
+
     ],
 
     'en' => [
@@ -243,6 +249,11 @@ $translations = [
         'deconnexion_question' => 'Are you sure you want to log out?',
         'deconnexion_bouton' => 'Log out',
         'annuler' => 'Cancel',
+
+        'nav_profil' => 'My profile',
+        'profil_titre' => 'My profile',
+        'profil_bouton' => 'Save',
+        'profil_succes' => 'Your profile has been updated.',
 
         // Favourites
         'favoris_titre' => 'Favourites list',
