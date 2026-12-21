@@ -256,15 +256,10 @@ $actionFormulaire = 'creer-sport.php' . ($sportModifie !== null ? '?id=' . $spor
 // Images existantes (affichées en modification)
 $imagesExistantes = $sportModifie !== null ? $sportsManager->getImagesDuSport($sportModifie->getId()) : [];
 ?>
-<!DOCTYPE html>
-<html lang="<?= htmlspecialchars($language) ?>">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($titre) ?> | <?= htmlspecialchars($t['accueil_titre']) ?></title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<?php
+$titrePage = $titre;
+require __DIR__ . '/../src/partials/head.php';
+?>
 
 <body class="<?= $estAdmin ? 'theme-sombre' : 'theme-jaune' ?>">
     <!-- Maquette : page jaune pour les utilisateurs, bleu foncé pour les admins -->
@@ -384,9 +379,7 @@ $imagesExistantes = $sportModifie !== null ? $sportsManager->getImagesDuSport($s
         </form>
     </main>
 
-    <footer class="pied">
-        <p><?= htmlspecialchars($t['pied']) ?></p>
-    </footer>
+    <?php require __DIR__ . '/../src/partials/footer.php'; ?>
 </body>
 
 </html>

@@ -26,15 +26,10 @@ if ($raison === 'connexion') {
 // Le navigateur reçoit le bon code HTTP (visible dans l'onglet Réseau des outils de dév.)
 http_response_code($codeErreur);
 ?>
-<!DOCTYPE html>
-<html lang="<?= htmlspecialchars($language) ?>">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($codeErreur . ' | ' . $titreErreur) ?></title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<?php
+$titrePage = $codeErreur . ' | ' . $titreErreur;
+require __DIR__ . '/head.php';
+?>
 
 <body class="theme-sombre">
     <?php require __DIR__ . '/nav.php'; ?>
@@ -67,9 +62,7 @@ http_response_code($codeErreur);
         </figure>
     </main>
 
-    <footer class="pied">
-        <p><?= htmlspecialchars($t['pied']) ?></p>
-    </footer>
+    <?php require __DIR__ . '/footer.php'; ?>
 </body>
 
 </html>
