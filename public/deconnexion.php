@@ -19,15 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifierCsrf()) {
     exit();
 }
 ?>
-<!DOCTYPE html>
-<html lang="<?= htmlspecialchars($language) ?>">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($t['deconnexion_titre']) ?> | <?= htmlspecialchars($t['accueil_titre']) ?></title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<?php
+$titrePage = $t['deconnexion_titre'];
+require __DIR__ . '/../src/partials/head.php';
+?>
 
 <body class="theme-sombre">
     <?php require __DIR__ . '/../src/partials/nav.php'; ?>

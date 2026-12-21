@@ -108,24 +108,17 @@ $valeurs = [
     'email' => $email,
 ];
 ?>
-<!DOCTYPE html>
-<html lang="<?= htmlspecialchars($language) ?>">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($t['inscription_titre']) ?> | <?= htmlspecialchars($t['accueil_titre']) ?></title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<?php
+$titrePage = $t['inscription_titre'];
+require __DIR__ . '/../src/partials/head.php';
+?>
 
 <body class="theme-sombre">
     <?php require __DIR__ . '/../src/partials/nav.php'; ?>
 
     <?php require __DIR__ . '/../src/partials/formulaire-inscription.php'; ?>
 
-    <footer class="pied">
-        <p><?= htmlspecialchars($t['pied']) ?></p>
-    </footer>
+    <?php require __DIR__ . '/../src/partials/footer.php'; ?>
 </body>
 
 </html>
