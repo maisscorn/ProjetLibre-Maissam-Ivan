@@ -1,11 +1,6 @@
 <?php
 
-class UtilisateursManager {
-    private $database;
-
-    public function __construct() {
-        $this->database = new Database();
-    }
+class UtilisateursManager extends Manager {
 
     public function addUtilisateur(Utilisateur $utilisateur): int {
         // Définition de la requête SQL pour ajouter un utilisateur

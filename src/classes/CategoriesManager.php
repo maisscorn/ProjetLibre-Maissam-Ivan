@@ -1,15 +1,16 @@
 <?php
 
-class CategoriesManager {
-    private $database;
+class CategoriesManager extends Manager {
+    use Traduisible;
     private string $langue; // langue d'affichage ('fr' ou 'en')
 
     // La langue est donnée par la page (variable $language de langue.php).
     // 'fr' par défaut, pour que new CategoriesManager() fonctionne toujours.
     public function __construct(string $langue = 'fr') {
-        $this->database = new Database();
+        parent::__construct();
         $this->langue = $langue;
     }
+
 
     public function getCategories(): array {
         // Définition de la requête SQL pour récupérer toutes les catégories
@@ -52,19 +53,6 @@ class CategoriesManager {
         }
 
         return $this->creerCategorie($categorieData);
-    }
-
-    // Choisit la bonne colonne selon la langue.
-    // Ex. : en anglais, pour le champ 'nom', on prend la colonne 'nom_en'.
-    // Si la traduction est vide (NULL), on garde le français.
-    private function traduire(array $data, string $champ): ?string {
-        $colonneTraduite = $champ . '_' . $this->langue; // ex. 'nom_en'
-
-        if ($this->langue !== 'fr' && !empty($data[$colonneTraduite])) {
-            return $data[$colonneTraduite];
-        }
-
-        return $data[$champ];
     }
 
     // Transforme un tableau associatif (une ligne de la base) en objet Categorie
