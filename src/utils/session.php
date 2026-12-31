@@ -25,13 +25,3 @@ $csrf = $_SESSION['csrf'];
 function verifierCsrf(): bool {
     return isset($_POST['csrf']) && $_SESSION['csrf'] === $_POST['csrf'];
 }
-
-// Page de retour autorisée après une action (ex. "sport.php?id=3").
-// On accepte seulement une page de notre site, pour éviter une redirection
-// vers un site malveillant.
-function pageDeRetour(?string $retour): string {
-    if ($retour !== null && preg_match('/^[a-z-]+\.php(\?id=[0-9]+)?$/', $retour)) {
-        return $retour;
-    }
-    return 'index.php';
-}

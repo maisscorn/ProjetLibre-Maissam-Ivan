@@ -35,5 +35,5 @@ if ($idSport > 0 && $sportsManager->getSport($idSport) !== null) {
     }
 }
 
-header('Location: ' . pageDeRetour($_POST['retour'] ?? null));
+header('Location: favoris.php');
 exit();
