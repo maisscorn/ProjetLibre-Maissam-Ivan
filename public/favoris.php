@@ -5,9 +5,10 @@ require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes t
 use SportsNiches\CategoriesManager;
 use SportsNiches\SportsManager;
 
-// Autorisation : page réservée aux utilisateurs connectés (cours 08)
+// Autorisation : page réservée aux utilisateurs connectés (cours 08) → 401
 if (!$estConnecte) {
-    header('Location: connexion.php');
+    $raison = 'connexion';
+    require __DIR__ . '/../src/partials/acces-refuse.php';
     exit();
 }
 
