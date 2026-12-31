@@ -73,6 +73,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         $utilisateursManager->updateUtilisateur($utilisateurModifie);
 
+        // Met aussi à jour le prénom dans la session (affiché sur l'accueil)
+        $_SESSION['prenom'] = $prenom;
+
         // PRG : on redirige pour qu'un F5 ne renvoie pas le formulaire
         header('Location: profil.php?ok=1');
         exit();
