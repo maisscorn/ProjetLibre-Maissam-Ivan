@@ -1,8 +1,3 @@
-<?php
-// Page actuelle (ex. "sport.php?id=3"), pour y revenir après le changement de langue.
-// basename() garde seulement le nom du fichier et ce qui suit.
-$pageActuelle = basename($_SERVER['REQUEST_URI']);
-?>
 <nav class="nav">
     <a class="nav-logo" href="index.php"><?= htmlspecialchars($t['accueil_titre']) ?></a>
     <ul>
@@ -27,7 +22,6 @@ $pageActuelle = basename($_SERVER['REQUEST_URI']);
         <li>
             <!-- Choix de la langue : un petit formulaire avec un bouton par langue -->
             <form class="choix-langue" method="post" action="changer-langue.php">
-                <input type="hidden" name="retour" value="<?= htmlspecialchars($pageActuelle) ?>">
                 <?php // Un bouton par langue ; la langue active a la classe "actif" (mise en avant en CSS) 
                 ?>
                 <?php foreach (array_keys($translations) as $code) { ?>
