@@ -21,10 +21,9 @@ if (!isset($_SESSION['csrf'])) {
 }
 $csrf = $_SESSION['csrf'];
 
-// Vérifie que le formulaire reçu contient le bon code secret.
-// hash_equals compare deux chaînes de façon sûre.
+// Vérifie que le formulaire reçu contient le même code secret que la session.
 function verifierCsrf(): bool {
-    return isset($_POST['csrf']) && hash_equals($_SESSION['csrf'], (string) $_POST['csrf']);
+    return isset($_POST['csrf']) && $_SESSION['csrf'] === $_POST['csrf'];
 }
 
 // Page de retour autorisée après une action (ex. "sport.php?id=3").
