@@ -1,209 +1,321 @@
-# HEIG-VD ProgServ2 Course PHP Template
+# Sports niches
 
-Ce modèle de projet est conçu pour les étudiant.es du cours
-[_"Programmation Serveur 2 (ProgServ2)"_](https://github.com/heig-vd-progserv-course/heig-vd-progserv2-course)
-à la [HEIG-VD](https://heig-vd.ch).
+Site web qui fait découvrir des sports méconnus et atypiques, parce que le sport
+ne se limite pas au football et au basket.
 
-Il fournit une structure de base pour les projets PHP avec les éléments suivants
-:
+Projet réalisé par Ivan et Maïssam dans le cadre du cours ProgServ2, à la
+[HEIG-VD](https://heig-vd.ch).
 
-- Un serveur [Apache](https://httpd.apache.org/) avec
-  [PHP 8.5](https://www.php.net/) et les extensions nécessaires pour se
-  connecter à une base de données [MariaDB](https://mariadb.org/).
-- Une base de données [MariaDB](https://mariadb.org/) préconfigurée avec un
-  utilisateur et un mot de passe par défaut. Dans vos scripts PHP, utilisez le
-  nom d'hôte `mariadb` et les identifiants définis dans le fichier
-  `compose.yaml`.
-- Une interface web [phpMyAdmin](https://www.phpmyadmin.net/) pour gérer la base
-  de données MariaDB en utilisant les mêmes identifiants que ceux définis dans
-  le fichier `compose.yaml`.
-- Un serveur SMTP [Mailpit](https://mailpit.axllent.org/) pour tester l'envoi
-  d'e-mails depuis votre application PHP.
-- Des configurations recommandées pour l'éditeur de code
-  [Visual Studio Code](https://code.visualstudio.com/), y compris des extensions
-  utiles pour le développement PHP et la gestion de bases de données
-  ([PHP Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client),
-  [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode),
-  [SQLite Viewer](https://marketplace.visualstudio.com/items?itemName=qwtel.sqlite-viewer)).
+Site en ligne : https://progserv2.nesammais.ch
 
-Tous ses éléments sont configurés pour fonctionner avec
-[Docker Compose](https://docs.docker.com/compose/), ce qui permet de créer un
-environnement de développement isolé et reproductible.
+## Fonctionnalités
 
-N'hésitez pas à personnaliser ce modèle et ce document pour ajouter des
-instructions spécifiques à votre projet ou des détails supplémentaires sur la
-configuration et l'utilisation du projet.
+Les sports sont classés par catégorie. Chaque page présente un sport, ses
+règles, son matériel et des images.
 
-## Utiliser ce modèle pour votre projet
+|                                                 | Visiteur | Utilisateur connecté | Admin |
+| ----------------------------------------------- | :------: | :------------------: | :---: |
+| Consulter les sports, en français ou en anglais |    ✅    |          ✅          |  ✅   |
+| Créer un compte                                 |    ✅    |                      |       |
+| Ajouter des sports à ses favoris                |          |          ✅          |  ✅   |
+| Ajouter une nouvelle page de sport              |          |          ✅          |  ✅   |
+| Modifier son profil                             |          |          ✅          |  ✅   |
+| Modifier ou supprimer un sport                  |          |                      |  ✅   |
+| Changer le rôle d'un utilisateur                |          |                      |  ✅   |
 
-1. Cliquez sur le bouton "Use this template" (Utiliser ce modèle) sur la page
-   GitHub de ce dépôt.
-2. Donnez un nom à votre nouveau dépôt et configurez les options selon vos
-   préférences.
-3. Invitez les membres de votre équipe à collaborer sur le projet en leur
-   donnant accès au dépôt (si applicable).
-4. Chaque membre de l'équipe doit cloner le nouveau dépôt sur sa machine locale
-   pour commencer à travailler sur le projet.
-5. Utilisez le workflow GitHub étudié en cours pour gérer les branches, les
-   commits et les pull requests afin de collaborer efficacement sur le projet.
+## L'équipe
 
-## Structure du projet
+Nous avons fait la plus grande partie du projet à deux, souvent sur le même
+ordinateur : le choix des fonctionnalités, les pages, la recherche des sports et
+la relecture du code. Les commits indiquent donc qui a envoyé le code, pas
+toujours qui l'a écrit.
 
-- `.devcontainer/`: Contient la configuration pour le développement dans un
-  conteneur Debian (Trixie) avec Visual Studio Code.
-- `.vscode/`: Contient les paramètres recommandés pour Visual Studio Code.
-- `.gitignore`: Fichier de configuration pour Git, spécifiant les fichiers et
-  dossiers à ignorer.
-- `compose.yaml`: Fichier de configuration pour Docker Compose, définissant les
-  services nécessaires pour le projet, avec :
-  - [Apache](https://httpd.apache.org/) : Serveur web pour exécuter les fichiers
-    PHP.
-  - [MariaDB](https://mariadb.org/) : Base de données relationnelle.
-  - [phpMyAdmin](https://www.phpmyadmin.net/) : Interface web pour gérer la base
-    de données MariaDB.
-  - [Mailpit](https://mailpit.axllent.org/) : Serveur SMTP pour tester l'envoi
-    d'e-mails.
-- `index.php`: Fichier PHP principal du projet.
-- `script.sql`: Fichier SQL pour créer la table `my_table` dans la base de
-  données.
-- `README.md`: Ce fichier de documentation.
+Chacun a aussi pris en charge certaines parties :
 
-## Ouvrir le projet localement
+- **Ivan** : schéma, base de données locale, certaines classes et managers
+  (POO), textes des sports, page admin et page profil.
+- **Maïssam** : maquettes, CSS, base de données en ligne, certaines classes,
+  traductions, e-mails et mise en ligne sur Infomaniak (hébergement, nom de
+  domaine, déploiement en SFTP).
 
-> [!NOTE]
->
-> Il est important d'ouvrir le dossier du projet directement et non un dossier
-> parent.
->
-> Pensez à bien ouvrir le dossier du projet lui-même (celui qui contient ce
-> fichier README.md) et non un dossier parent. Ouvrir un dossier parent peut
-> entraîner des problèmes de configuration et de fonctionnement de Visual Studio
-> Code.
+## Lancer le projet en local
 
-1. Clonez ce dépôt sur votre machine locale.
-2. Ouvrez ce dossier dans Visual Studio Code.
+Il faut [Git](https://git-scm.com/) et
+[Docker Desktop](https://www.docker.com/products/docker-desktop/), démarré.
 
-## Ouvrir le projet dans un conteneur de développement
+1. Cloner le dépôt et entrer dans le dossier :
 
-Si vous avez l'extension
-[Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-installée, Visual Studio Code vous proposera d'ouvrir le projet dans un
-conteneur Docker.
+   ```bash
+   git clone https://github.com/maisscorn/ProjetLibre-Maissam-Ivan.git
+   cd ProjetLibre-Maissam-Ivan
+   ```
 
-Acceptez cette proposition pour bénéficier d'un environnement de développement
-préconfiguré.
+2. Créer les deux fichiers de configuration. Ils ne sont pas sur Git, car ils
+   contiennent des mots de passe. Les valeurs des exemples conviennent en local.
 
-Si aucune notification n'apparaît, vous pouvez ouvrir manuellement le conteneur
-en utilisant la commande _"Dev Containers: Reopen in Container"_ dans la palette
-de commandes (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> sur Windows/Linux ou
-<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> sur macOS).
+   ```bash
+   cp config/database.exemple.ini config/database.ini
+   cp config/mail.exemple.ini config/mail.ini
+   ```
 
-## Démarrer les services Docker
+3. Démarrer les conteneurs :
 
-Pour démarrer les services Docker nécessaires à développer des applications PHP,
-ouvrez un terminal intégré dans Visual Studio Code et exécutez la commande
-suivante :
+   ```bash
+   docker compose up -d
+   ```
 
-```bash
-# Démarre tous les services définis dans le fichier compose.yaml
-docker compose up
-```
+4. Remplir la base de données : ouvrir phpMyAdmin (http://localhost:9090), se
+   connecter avec `username` / `password`, puis importer `src/script.sql`.
 
-Ceci va démarrer les services suivants dans des conteneurs Docker :
+   > Ce script efface et recrée toutes les tables.
 
-- Apache (port 8080) : Serveur web pour exécuter les fichiers PHP.
-- MariaDB (port 3306) : Base de données relationnelle.
-- phpMyAdmin (port 9090) : Interface web pour gérer la base de données MariaDB.
-- Mailpit (ports 1025 et 8025) : Serveur SMTP pour tester l'envoi d'e-mails.
+5. Ouvrir le site : http://localhost:8080/public/index.php
 
-## Se connecter à la base de données MariaDB avec phpMyAdmin
+| Service    | Adresse                      | Utilité                  |
+| ---------- | ---------------------------- | ------------------------ |
+| Site       | http://localhost:8080/public | L'application            |
+| phpMyAdmin | http://localhost:9090        | Voir et modifier la base |
+| Mailpit    | http://localhost:8025        | Lire les e-mails envoyés |
 
-La configuration Docker Compose inclut également phpMyAdmin, un outil web pour
-gérer les bases de données MariaDB.
+**Créer un admin :** s'inscrire sur le site, puis, dans phpMyAdmin, mettre
+`admin` dans la colonne `role` de la table `utilisateur`. Se reconnecter
+ensuite.
 
-Pour accéder à phpMyAdmin, ouvrez votre navigateur et rendez-vous à l'adresse
-suivante : <http://localhost:9090>.
+## Mettre en ligne sur Infomaniak
 
-Vous pourrez alors vous connecter à la base de données en utilisant les
-identifiants décrits dans le fichier `compose.yaml` (par défaut, l'utilisateur
-est `username` et le mot de passe est `password`).
+Tout se gère depuis le [Manager Infomaniak](https://manager.infomaniak.com),
+après avoir créé un compte.
 
-## Exécuter des requêtes SQL sur la base de données MariaDB
+### 1. Obtenir un hébergement web
 
-Une fois connecté à la base de données MariaDB via phpMyAdmin, vous pouvez
-exécuter des requêtes SQL pour créer des tables, insérer des données ou
-effectuer d'autres opérations sur la base de données.
+Infomaniak offre un hébergement aux étudiants. Maïssam l'a obtenu gratuitement
+pour un an.
 
-1. Ouvrez/créez un fichier SQL dans Visual Studio Code (par exemple,
-   `script.sql`).
-2. Écrivez votre requête SQL dans ce fichier (par exemple, une requête pour
-   créer une table ou insérer des données).
-3. Dans l'onglet "SQL" de phpMyAdmin, vous pouvez copier et coller votre requête
-   SQL depuis le fichier `script.sql` et l'exécuter pour appliquer les
-   modifications à la base de données.
+1. Préparer une carte ou une attestation d'étudiant à jour, une pièce d'identité
+   et son adresse e-mail d'école.
+2. Envoyer la demande depuis la
+   [page Éducation d'Infomaniak](https://infomaniak.com/fr/education).
+3. Attendre la réponse par e-mail, qui peut prendre quelques jours.
 
-## Voir les données de la table `my_table`
+Sans statut d'étudiant, il faut commander un hébergement web payant.
 
-Une fois le ou les scripts SQL exécutés, vous pouvez vérifier que les données
-ont été correctement insérées dans la table `my_table` dans le menu latéral
-gauche de phpMyAdmin. Cliquez sur le nom de la base de données, puis sur le nom
-de la table pour voir les données.
+### 2. Acheter un nom de domaine et créer le sous-domaine
 
-## Exécuter vos scripts PHP
+Le nom de domaine n'est pas compris dans l'offre. Maïssam a acheté
+`nesammais.ch`, puis créé le sous-domaine `progserv2.nesammais.ch` pour ce
+projet.
 
-La configuration Docker Compose inclut un serveur web Apache avec PHP, ce qui
-vous permet d'exécuter vos scripts PHP directement dans le conteneur.
+1. Acheter un nom de domaine sur Infomaniak.
+2. Dans le Manager, ouvrir la liste des hébergements, cliquer sur le menu **⋮**
+   à droite de l'hébergement, puis sur **Ajouter un site**.
+3. Choisir un sous-domaine créé à partir d'un domaine déjà acquis et saisir son
+   nom, par exemple `progserv2`.
+4. Dans les options avancées, cocher **Définir l'emplacement manuellement** et
+   indiquer `/sites/progserv2.nesammais.ch/public`, car la page d'accueil se
+   trouve dans `public/`. Valider et patienter quelques minutes.
+5. Si le site ne s'ouvre pas en `https`, installer un
+   [certificat SSL gratuit](https://www.infomaniak.com/fr/support/faq/2130/installer-un-certificat-ssl-gratuit-lets-encrypt-sur-un-site).
 
-Le serveur sera accessible à l'adresse <http://localhost:8080> dans votre
+### 3. Créer la base de données MariaDB
+
+1. Dans le Manager, cliquer sur le nom de l'hébergement, puis sur **Bases de
+   données** dans le menu de gauche.
+2. Cliquer sur **Ajouter une base de données** et lui donner un nom.
+3. Dans l'onglet **Utilisateurs**, cliquer sur **Ajouter un utilisateur**,
+   choisir un mot de passe et lui donner tous les droits sur cette base.
+4. Noter l'hôte (`xxxx.myd.infomaniak.com`), le nom de la base, l'utilisateur et
+   le mot de passe. Infomaniak ajoute un préfixe aux noms, par exemple
+   `xxxx_sportsniches` : il faut le garder.
+
+### 4. Importer les tables et les données
+
+1. Faire une copie de `src/script.sql` et y supprimer la première ligne,
+   `USE my_database;`, car la base porte un autre nom en ligne.
+2. Dans **Bases de données**, cliquer sur **Se connecter à phpMyAdmin**.
+3. Sélectionner la base à gauche, ouvrir l'onglet **SQL**, coller les requêtes
+   copiées dans le fichier script.sql et exécuter les. Vous avez maintenant
+   toutes les tables.
+
+### 5. Créer l'adresse e-mail
+
+EElle sert à envoyer l'e-mail de bienvenue. Une adresse gratuite était comprise
+avec l'hébergement étudiant.
+
+1. Dans le Manager, ouvrir **Service Mail** et l'activer pour le nom de domaine
+   si ce n'est pas déjà fait.
+2. Cliquer sur le service, puis sur **Créer une adresse mail**.
+3. Choisir une adresse classique, par exemple `admin@votre-domaine.ch`, et noter
+   son mot de passe.
+
+### 6. Préparer les fichiers de configuration
+
+Ces deux fichiers contiennent des mots de passe. Ils sont ignorés par Git et ne
+doivent jamais être envoyés sur GitHub. De plus, le dossier `config/` se trouve
+en dehors de `public/`. Ces fichiers ne peuvent donc pas être ouverts depuis un
 navigateur.
 
-La liste des fichiers PHP disponibles sera affichée, et vous pourrez cliquer sur
-un fichier pour l'exécuter.
+`config/database.ini`, avec les valeurs de l'étape 3 :
 
-Les scripts PHP peuvent se connecter à la base de données MariaDB en utilisant
-le nom d'hôte `mariadb` et les identifiants définis dans le fichier
-`compose.yaml`.
-
-En accédant à l'adresse <http://localhost:8080/public/index.php>, vous pourrez
-exécuter le script PHP principal du projet.
-
-La page d'accueil de démonstration affiche un message de bienvenue et utilise la
-base de données MariaDB pour afficher les données de la table `my_table`.
-
-## Visualiser les e-mails envoyés par votre application PHP
-
-Le serveur SMTP Mailpit est inclus dans la configuration Docker Compose pour
-vous permettre de tester l'envoi d'e-mails depuis votre application PHP.
-
-Pour accéder à l'interface web de Mailpit, ouvrez votre navigateur et
-rendez-vous à l'adresse suivante : <http://localhost:8025>.
-
-Vous y verrez la liste des e-mails envoyés par votre application PHP, ainsi que
-leur contenu et les détails de l'envoi.
-
-Si vous fermez/redémarrez Mailpit, les e-mails précédemment envoyés seront
-perdus, car ils ne sont pas stockés de manière persistante.
-
-## Arrêter les services Docker
-
-Si vous avez exécuté la commande `docker compose up` pour démarrer les services
-Docker, vous pouvez les arrêter avec le raccourci clavier
-<kbd>Ctrl</kbd>+<kbd>C</kbd> dans le terminal où la commande a été exécutée.
-Cela arrêtera les services et libérera les ressources utilisées par les
-conteneurs Docker.
-
-Sinon, vous pouvez également arrêter les services Docker en ouvrant un terminal
-intégré dans Visual Studio Code et en exécutant la commande suivante :
-
-```bash
-# Arrête tous les services définis dans le fichier compose.yaml
-docker compose down
+```ini
+host = 'xxxx.myd.infomaniak.com'
+port = '3306'
+database = 'xxxx_sportsniches'
+username = 'xxxx_utilisateur'
+password = 'mot-de-passe-de-la-base'
 ```
 
-Lorsque vous fermez Visual Studio Code, les conteneurs Docker seront
-automatiquement arrêtés. Dès que vous rouvrez Visual Studio Code et que vous
-exécutez à nouveau la commande `docker compose up`, les services Docker seront
-redémarrés.
+`config/mail.ini`, avec l'adresse de l'étape 5 :
 
+```ini
+host = "mail.infomaniak.com"
+port = 465
+authentication = true
+username = "admin@votre-domaine.ch"
+password = "mot-de-passe-de-cette-adresse"
+from_email = "admin@votre-domaine.ch"
+from_name = "SportsNiches"
+```
 
+Créer aussi `config/.htaccess`, qui empêche d'ouvrir ces fichiers depuis un
+navigateur :
 
+```apache
+Require all denied
+```
+
+### 7. Envoyer les fichiers sur le serveur
+
+1. Dans le Manager, cliquer sur l'hébergement, puis sur **FTP / SSH** et
+   **Ajouter**. Créer un compte de type **FTP + SSH**.
+2. Installer [WinSCP](https://winscp.net/) et créer une connexion **SFTP**
+   (port 22) avec l'hôte, l'utilisateur et le mot de passe de ce compte.
+3. Ouvrir le dossier `/sites/progserv2.nesammais.ch`.
+4. Y glisser les dossiers `public/`, `src/` et `config/`.
+
+### 8. Vérifier le site
+
+1. Ouvrir le site et afficher la page d'un sport : si elle s'affiche, la base
+   est bien reliée.
+2. Créer un compte et vérifier que l'e-mail de bienvenue arrive, aussi dans les
+   spams.
+3. Essayer d'ouvrir `/config/mail.ini` dans le navigateur : une erreur 403 ou
+   404 doit apparaître.
+
+Pour une mise à jour, renvoyer les fichiers modifiés par SFTP, puis recharger la
+page avec Ctrl+F5.
+
+## Utilisation de l'intelligence artificielle
+
+### Ivan
+
+**Outil :** Claude (Anthropic), surtout Claude Code.
+
+**Quand :** pendant tout le projet, de septembre 2026 à janvier 2027.
+
+**Comment :**
+
+- **Réfléchir avant de coder** : comparer plusieurs façons de faire et choisir
+  la plus simple à comprendre.
+- **Écrire du code** : une partie du code a été rédigée par Claude, surtout les
+  tâches répétitives. Pour d'autres parties, j'ai écrit une première version,
+  puis Claude a signalé les erreurs et proposé des corrections, que j'ai parfois
+  reprises telles quelles.
+- **Relire et documenter** : relecture du code, aide à la rédaction de ce README
+  et préparation de l'oral.
+
+Avant chaque envoi sur Git, j'ai relu le code et testé le site en local. Quand
+le résultat ne convenait pas, je l'ai modifié ou j'ai changé de méthode.
+
+**Pourquoi :** gagner du temps sur les tâches répétitives, corriger mes erreurs
+plus vite et comprendre pourquoi une solution fonctionne.
+
+### Maïssam
+
+**Outil :** Claude (Anthropic).
+
+**Quand :** surtout à partir de fin novembre 2026, pour le CSS, la traduction,
+les comptes et les e-mails.
+
+**Ce que j'ai fait sans IA :** les maquettes et la direction artistique et toute
+la mise en ligne sur Infomaniak (fichiers de config).
+
+**Comment :** Avec un projet créer sur Claude. Dans ce projet j'ai ajouté tous
+les documents nécessaire pour que quand je pose une question à l'IA elle sache
+me répondre selon mes connaissances. Je lui ai fournis les cours dont j'avais
+besoin d'aide, pour qu'elle sache à quel point développer. Je relisais toujours
+après pour être sur de comprendre.
+
+- **Comprendre** : je lui ai demandé d'expliquer les notions du cours que je ne
+  comprenais pas, le code et les messages d'erreur, souvent étape par étape.
+- **Corriger et relire** : je lui ai envoyé mes fichiers et des captures d'écran
+  pour trouver plus vite un bug ou un oubli.
+- **Écrire du code** : Claude a rédigé une bonne partie du code sur lequel j'ai
+  travaillé : une première version du CSS à partir de notre maquette, le système
+  de traduction et les pages de connexion, de favoris et de création de sport.
+  J'ai ensuite intégré ce code, testé le résultat et demandé ou fait des
+  modifications.
+
+**Pourquoi :** surtout pour avancer au rythme du cours, être débloquée plus vite
+et mieux comprendre le code pour pouvoir l'expliquer. Nous avions beaucoup
+d'autres projets en parallèle et devions faire des compromis dans chacun d'eux.
+Celui-ci demandait d'assimiler beaucoup de notions et de rendre un travail
+chaque semaine, il fallait donc se mettre à jour et comprendre rapidement. Dans
+une telle situation, l'IA est aujourd'hui un soutien non négligeable.
+
+## Conclusion
+
+La collaboration a bien fonctionné, nous nous disions franchement ce qui nous
+plaisait ou non, et chacun pouvait compter sur l'autre. D'un côté, Ivan
+s'occupait de tous les tests en local ; de l'autre, Maïssam se chargeait de
+toute la mise en ligne. Nous avions ainsi déjà deux charges distinctes. Le reste
+se répartissait selon les disponibilités et les connaissances de chacun.
+
+### Difficultés et solutions
+
+- **Le temps.** Au début, Ivan voulait coder avec le moins d'aide possible. Le
+  rythme du projet ne le permettait pas, il a donc utilisé Claude davantage.
+  Maïssam a mis du temps à entrer dans le projet, surtout à cause de doutes et
+  de difficultés de compréhension. Grâce à l'aide de son camarade, le projet
+  prenait de plus en plus sens et elle a enfin retrouvé de la motivation.
+- **Comprendre tout le code.** Le temps gagné avec l'IA a demandé un autre
+  travail : pouvoir expliquer chaque partie. Nous avons choisi les solutions les
+  plus simples, testé en local et relu le code ensemble.
+- **La protection contre les attaques CSRF.** Nous ne connaissions pas ce type
+  d'attaque. Un code secret, gardé dans la session et caché dans chaque
+  formulaire, permet de refuser les formulaires envoyés depuis un autre site.
+- **Passer du site en ligne au local.** Maïssam travaillait surtout sur le site
+  en ligne. Quand elle a voulu faire un test en local, le site plantait
+  constamment, car `database.ini` pointait encore vers la base d'Infomaniak.
+  Elle a compris qu'il fallait une configuration par environnement : une pour le
+  local, une pour le site en ligne. Comme Ivan avait déjà toute la configuration
+  en local, elle lui a finalement demandé de faire le test, et cela a
+  fonctionné. La solution pour Maïssam était de remettre les valeurs de Docker
+  dans `database.ini`, puis d'importer `script.sql` dans la base locale. Les
+  identifiants d'Infomaniak restent uniquement sur le serveur.
+- **Garder les mots de passe hors de Git.** Au début du projet, nous avons fait
+  une erreur : le mot de passe de la base de données était écrit directement
+  dans `index.php`. Après le push, il était donc visible sur GitHub. Nous avons
+  changé ce mot de passe sur Infomaniak et déplacé les identifiants dans
+  `config/database.ini`, un fichier ignoré par Git. L'ancien reste visible dans
+  l'historique du dépôt, mais il ne fonctionne plus. Nous avons ensuite appliqué
+  la même règle à `mail.ini`, pour les e-mails.
+- **Passer de la maquette au vrai site.** Une fois codé, le premier design
+  ressemblait à la maquette, mais le résultat ne nous plaisait plus vraiment.
+  Maïssam a donc retravaillé le CSS avec Claude, en « vibe coding », pour rendre
+  certaines parties du site plus modernes et attrayantes.
+
+### Ce que nous avons appris avec ce projet
+
+- Gérer une base de données avec phpMyAdmin, en local puis en ligne.
+- Envoyer des e-mails avec PHPMailer.
+- Traduire un site en deux langues.
+- Protéger des formulaires contre les attaques CSRF.
+- Utiliser des sessions et des cookies.
+- Créer de nouvelles fonctionnalités : connexion, déconnexion, ajout de sports.
+
+### Améliorations possibles
+
+- Ajouter des sports, des vidéos et des textes plus complets.
+- Donner plus de valeur au compte, avec des suggestions adaptées aux sports
+  préférés et davantage de fonctionnalités pour les utilisateurs inscrits.
+- Proposer des clubs où essayer un sport, selon la région de l'utilisateur.
