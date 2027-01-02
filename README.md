@@ -133,12 +133,12 @@ projet.
    `USE my_database;`, car la base porte un autre nom en ligne.
 2. Dans **Bases de données**, cliquer sur **Se connecter à phpMyAdmin**.
 3. Sélectionner la base à gauche, ouvrir l'onglet **SQL**, coller les requêtes
-   copiées dans le fichier script.sql et exécuter les. Vous avez maintenant
-   toutes les tables.
+   copiées dans le fichier script.sql et les exécuter. Toutes les tables sont
+   alors créées.
 
 ### 5. Créer l'adresse e-mail
 
-EElle sert à envoyer l'e-mail de bienvenue. Une adresse gratuite était comprise
+Elle sert à envoyer l'e-mail de bienvenue. Une adresse gratuite était comprise
 avec l'hébergement étudiant.
 
 1. Dans le Manager, ouvrir **Service Mail** et l'activer pour le nom de domaine
@@ -239,11 +239,11 @@ les comptes et les e-mails.
 **Ce que j'ai fait sans IA :** les maquettes et la direction artistique et toute
 la mise en ligne sur Infomaniak (fichiers de config).
 
-**Comment :** Avec un projet créer sur Claude. Dans ce projet j'ai ajouté tous
-les documents nécessaire pour que quand je pose une question à l'IA elle sache
-me répondre selon mes connaissances. Je lui ai fournis les cours dont j'avais
-besoin d'aide, pour qu'elle sache à quel point développer. Je relisais toujours
-après pour être sur de comprendre.
+**Comment :** avec un projet créé sur Claude. Dans ce projet, j'ai ajouté tous
+les documents nécessaires pour que, quand je pose une question à l'IA, elle
+sache me répondre selon mes connaissances. Je lui ai fourni les cours pour
+lesquels j'avais besoin d'aide, pour qu'elle sache à quel point développer. Je
+relisais toujours le code PHP après, pour être sûre de comprendre.
 
 - **Comprendre** : je lui ai demandé d'expliquer les notions du cours que je ne
   comprenais pas, le code et les messages d'erreur, souvent étape par étape.
@@ -319,3 +319,4 @@ se répartissait selon les disponibilités et les connaissances de chacun.
 - Donner plus de valeur au compte, avec des suggestions adaptées aux sports
   préférés et davantage de fonctionnalités pour les utilisateurs inscrits.
 - Proposer des clubs où essayer un sport, selon la région de l'utilisateur.
+- Traduire automatiquement en anglais les sports ajoutés par les utilisateurs.
