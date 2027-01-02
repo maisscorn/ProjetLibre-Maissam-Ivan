@@ -25,10 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $utilisateur = $utilisateursManager->verifierConnexion($email, $motDePasse);
 
     if ($utilisateur !== null) {
-        // Nouvel identifiant de session à la connexion : empêche un attaquant
-        // de réutiliser un identifiant qu'il connaîtrait (« fixation de session »)
-        session_regenerate_id(true);
-
         // On stocke l'id, le rôle et le prénom dans la session (cours 08)
         $_SESSION['user_id'] = $utilisateur->getId();
         $_SESSION['role'] = $utilisateur->getRole();

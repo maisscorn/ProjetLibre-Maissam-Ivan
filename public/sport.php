@@ -85,7 +85,6 @@ require __DIR__ . '/../src/partials/head.php';
                             <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
                             <input type="hidden" name="id_sport" value="<?= htmlspecialchars($sport->getId()) ?>">
                             <input type="hidden" name="action" value="<?= $estFavori ? 'retirer' : 'ajouter' ?>">
-                            <input type="hidden" name="retour" value="sport.php?id=<?= htmlspecialchars($sport->getId()) ?>">
                             <button class="bouton <?= $estFavori ? 'bouton-contour' : '' ?>" type="submit">
                                 <?= htmlspecialchars($estFavori ? $t['favoris_retirer'] : $t['favoris_ajouter']) ?>
                             </button>

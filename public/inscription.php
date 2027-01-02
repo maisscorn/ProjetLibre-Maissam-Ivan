@@ -63,7 +63,7 @@ if (count($erreurs) === 0) {
 
 if (count($erreurs) === 0) {
     try {
-        // On ne stocke JAMAIS le mot de passe en clair : password_hash le chiffre
+        // On ne stocke JAMAIS le mot de passe en clair : password_hash le hache
         // de façon irréversible. Pour la connexion, on utilisera password_verify.
         $motDePasseHache = password_hash($motDePasse, PASSWORD_DEFAULT);
 

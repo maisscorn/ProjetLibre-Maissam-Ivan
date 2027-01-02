@@ -164,9 +164,9 @@ $translations = [
         'sport_connecte_favoris' => 'Se connecter pour ajouter aux favoris',
 
         // E-mail de bienvenue (%s est remplacé par le prénom / l'e-mail)
-        'mail_bienvenue_sujet' => 'Bienvenue sur SportNiche !',
+        'mail_bienvenue_sujet' => 'Bienvenue sur Sports niches !',
         'mail_bienvenue_titre' => 'Bienvenue, %s !',
-        'mail_bienvenue_compte' => "Ton compte SportNiche a bien été créé avec l'adresse %s.",
+        'mail_bienvenue_compte' => "Ton compte Sports niches a bien été créé avec l'adresse %s.",
         'mail_bienvenue_suite' => 'Tu peux maintenant te connecter et ajouter tes sports préférés à tes favoris.',
 
     ],
@@ -330,9 +330,9 @@ $translations = [
         'sport_connecte_favoris' => 'Log in to add to favourites',
 
         // Welcome e-mail
-        'mail_bienvenue_sujet' => 'Welcome to SportNiche!',
+        'mail_bienvenue_sujet' => 'Welcome to Niche sports!',
         'mail_bienvenue_titre' => 'Welcome, %s!',
-        'mail_bienvenue_compte' => 'Your SportNiche account has been created with the address %s.',
+        'mail_bienvenue_compte' => 'Your Niche sports account has been created with the address %s.',
         'mail_bienvenue_suite' => 'You can now log in and add your favourite sports to your favourites.',
 
     ],

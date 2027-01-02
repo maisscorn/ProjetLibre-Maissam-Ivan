@@ -5,9 +5,10 @@ require_once __DIR__ . '/../src/i18n/langue.php';   // langue choisie + textes t
 use SportsNiches\CategoriesManager;
 use SportsNiches\SportsManager;
 
-// Autorisation : page réservée aux utilisateurs connectés (cours 08)
+// Autorisation : page réservée aux utilisateurs connectés (cours 08) → 401
 if (!$estConnecte) {
-    header('Location: connexion.php');
+    $raison = 'connexion';
+    require __DIR__ . '/../src/partials/acces-refuse.php';
     exit();
 }
 
@@ -76,7 +77,6 @@ require __DIR__ . '/../src/partials/head.php';
                                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
                                         <input type="hidden" name="id_sport" value="<?= htmlspecialchars($sport->getId()) ?>">
                                         <input type="hidden" name="action" value="retirer">
-                                        <input type="hidden" name="retour" value="favoris.php">
                                         <button class="bouton-texte" type="submit"><?= htmlspecialchars($t['favoris_retirer_court']) ?></button>
                                     </form>
                                 </div>
