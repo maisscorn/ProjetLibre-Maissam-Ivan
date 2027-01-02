@@ -1,6 +1,6 @@
 <?php
 // Reçoit le formulaire de choix de langue (dans la nav),
-// enregistre la langue dans un cookie, puis renvoie sur la page d'origine.
+// enregistre la langue dans un cookie, puis renvoie sur l'accueil.
 
 require_once __DIR__ . '/../src/i18n/translations.php';
 

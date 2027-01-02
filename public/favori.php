@@ -1,5 +1,5 @@
 <?php
-// Ajoute ou retire un sport des favoris, puis renvoie sur la page d'origine.
+// Ajoute ou retire un sport des favoris, puis renvoie sur la page des favoris.
 // Reçoit le formulaire du bouton « Ajouter aux favoris » / « Retirer ».
 require_once __DIR__ . '/../src/utils/autoloader.php';
 require_once __DIR__ . '/../src/utils/session.php'; // session + $estConnecte + CSRF
